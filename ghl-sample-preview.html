@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1230">
+<title>Sunrise Fitness Studio — Sample GoHighLevel Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1230; --ink2:#2a3354; --muted:#5d6685; --line:#e4e8f4;
+  --bg:#f2f4fb; --card:#ffffff; --glass:rgba(255,255,255,.82);
+  --blue:#3b6bff; --violet:#7a3bff; --grad:linear-gradient(120deg,#3b6bff,#7a3bff);
+  --green:#14b87a; --amber:#f5a524; --red:#ef4565; --sky:#19a7d8;
+  --r:16px; --r2:12px;
+  --shadow:0 8px 28px rgba(13,18,48,.08);
+  --shadow2:0 14px 44px rgba(13,18,48,.16);
+  --tb:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;overflow:hidden}
+h1,h2,h3,h4,.dfont{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+a{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:16px;height:16px}.ic.lg{width:24px;height:24px}
+
+/* ---- 3D background ---- */
+#bg3d{position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none}
+.blob{position:fixed;z-index:0;pointer-events:none;filter:blur(80px);opacity:.5;border-radius:50%}
+.blob.b1{width:480px;height:480px;background:#c4d2ff;top:-160px;right:-120px}
+.blob.b2{width:420px;height:420px;background:#e4d4ff;bottom:-160px;left:-140px}
+
+/* ---- App shell ---- */
+.app{position:relative;z-index:1;display:flex;height:100vh;height:100dvh}
+.sidebar{width:250px;flex:none;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#0d1230 0%,#161d44 100%);border-right:1px solid rgba(255,255,255,.06);z-index:60;transition:transform .28s ease}
+.brand{display:flex;align-items:center;gap:11px;padding:18px 18px 14px;cursor:pointer}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(59,107,255,.45)}
+.brand b{font-family:'Space Grotesk';font-size:15.5px;display:block;line-height:1.2}
+.brand span{font-size:11.5px;color:rgba(255,255,255,.55)}
+.nav{flex:1;overflow-y:auto;padding:4px 12px 12px;scrollbar-width:thin}
+.nav-sec{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:14px 10px 6px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 11px;border-radius:11px;color:rgba(255,255,255,.74);font-size:14px;font-weight:500;margin:1px 0;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600}
+.nav-item.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3.5px;border-radius:0 4px 4px 0;background:var(--grad)}
+.nav-item .ic{width:19px;height:19px;opacity:.9}
+.side-foot{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.45}
+.side-foot b{color:rgba(255,255,255,.85)}
+.scrim{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,13,35,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:var(--tb);flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:relative;z-index:30}
+.iconbtn{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--ink2);position:relative}
+.iconbtn:hover{background:rgba(13,18,48,.06)}
+#menuBtn{display:none}
+.tb-title{font-family:'Space Grotesk';font-weight:600;font-size:17px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title small{display:block;font-family:'Inter';font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.02em}
+.search{position:relative}
+.search input{width:230px;max-width:34vw;height:40px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:0 12px 0 38px;font-size:14px}
+.search .ic{position:absolute;left:11px;top:10px;color:var(--muted)}
+.pop{position:absolute;top:48px;right:0;width:300px;max-width:88vw;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow2);padding:6px;display:none;z-index:80}
+.pop.show{display:block}
+.pop .pi{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:10px;font-size:13.5px}
+.pop .pi:hover{background:var(--bg)}
+.pop .pi small{display:block;color:var(--muted);font-size:12px}
+.pop .empty{padding:14px;color:var(--muted);font-size:13px;text-align:center}
+.dot{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+
+.banner{display:flex;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(100deg,#eef2ff,#f6efff);border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.banner b{font-weight:600}
+.banner .lnk{background:none;color:var(--blue);font-weight:600;font-size:13px;white-space:nowrap}
+.banner .x{margin-left:auto;color:var(--muted)}
+
+#content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;scroll-behavior:smooth}
+.wrap{max-width:1180px;margin:0 auto}
+.view{display:none;animation:fadeUp .3s ease}
+.view.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.vhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.vhead h2{font-size:21px}
+.vhead p{color:var(--muted);font-size:13.5px;margin-top:2px}
+.vactions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:11px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2);min-height:42px}
+.btn:hover{border-color:#cfd6ec;box-shadow:var(--shadow)}
+.btn-p{background:var(--grad);color:#fff;border:0;box-shadow:0 8px 20px rgba(86,84,255,.32)}
+.btn-p:hover{filter:brightness(1.06)}
+.btn-d{color:var(--red);border-color:#ffd4dc}
+.btn.sm{padding:7px 11px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btn.full{width:100%;justify-content:center}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.card h3{font-size:15px;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:12.5px}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.span2{grid-column:span 2}
+
+.kpi{cursor:pointer;transition:transform .15s, box-shadow .15s;position:relative;overflow:hidden}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--shadow2)}
+.kpi .kic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px;color:#fff}
+.kpi .kv{font-family:'Space Grotesk';font-size:26px;font-weight:700;line-height:1.1}
+.kpi .kl{color:var(--muted);font-size:12.5px;margin-top:3px}
+.delta{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;position:absolute;top:14px;right:14px}
+.up{color:#0c8a5b;background:#e2f8ee}.dn{color:#c2334d;background:#ffe7ec}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--ink2);border:1px solid var(--line)}
+.tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+.t-hot{background:#ffe9e0;color:#c4551e}.t-new{background:#e3ecff;color:#2c54d8}.t-mem{background:#e2f8ee;color:#0c8a5b}.t-trial{background:#fff3da;color:#a06a08}.t-past{background:#eef0f7;color:#5d6685}
+.badge{min-width:19px;height:19px;border-radius:99px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px}
+.stat-line{display:flex;gap:8px;flex-wrap:wrap}
+
+.act-item,.litem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 8px;border-radius:11px;border-bottom:1px solid var(--line)}
+.act-item:last-child,.litem:last-child{border-bottom:0}
+.act-item:hover,.litem:hover{background:var(--bg)}
+.aic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;flex:none}
+.act-item .at{font-size:13.5px;font-weight:500}
+.act-item .am{font-size:12px;color:var(--muted)}
+.chev{margin-left:auto;color:#b6bdd4}
+
+.bg-blue{background:linear-gradient(135deg,#3b6bff,#5e8bff)}.bg-vio{background:linear-gradient(135deg,#7a3bff,#9a64ff)}
+.bg-grn{background:linear-gradient(135deg,#14b87a,#3ed29a)}.bg-amb{background:linear-gradient(135deg,#f5a524,#ffc25c)}
+.bg-red{background:linear-gradient(135deg,#ef4565,#ff7d93)}.bg-sky{background:linear-gradient(135deg,#19a7d8,#4cc4ee)}
+
+.qa{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:14px;border:1px dashed #ccd4ec;background:#fbfcff;font-size:12.5px;font-weight:600;color:var(--ink2);width:100%}
+.qa:hover{border-color:var(--blue);background:#f3f6ff}
+.qa .aic{width:40px;height:40px;border-radius:12px}
+
+/* ---- Conversations ---- */
+.chatwrap{display:flex;gap:0;height:calc(100vh - var(--tb) - 150px);height:calc(100dvh - var(--tb) - 150px);min-height:420px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.chatlist{width:330px;flex:none;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.chtabs{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.chtab{padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+.chtab.on{background:var(--ink);color:#fff}
+.clist{flex:1;overflow-y:auto}
+.chat-item{display:flex;gap:11px;width:100%;text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);align-items:flex-start}
+.chat-item:hover,.chat-item.on{background:#f5f7ff}
+.cav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none;position:relative}
+.chx{position:absolute;bottom:-3px;right:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-size:8.5px;font-weight:800;color:#fff}
+.x-sms{background:var(--blue)}.x-wa{background:#22c35e}.x-fb{background:#1877f2}.x-em{background:#7a3bff}.x-ig{background:#e1306c}
+.cmain{flex:1;min-width:0}
+.crow{display:flex;justify-content:space-between;gap:8px}
+.cname{font-weight:600;font-size:14px}
+.ctime{font-size:11px;color:var(--muted);flex:none}
+.cprev{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.chat-item.unread .cprev{color:var(--ink);font-weight:500}
+.thread{flex:1;display:flex;flex-direction:column;min-width:0;background:#f8f9fe}
+.thead{display:flex;align-items:center;gap:11px;padding:11px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.thead .tn{font-weight:600;font-size:14.5px}
+.thead .ts{font-size:11.5px;color:var(--muted)}
+#backChats{display:none}
+.tbody{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:78%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45;box-shadow:0 2px 8px rgba(13,18,48,.05)}
+.bubble small{display:block;font-size:10.5px;opacity:.65;margin-top:4px}
+.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.me{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:5px}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b6bdd4;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.composer{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid var(--line)}
+.composer input{flex:1;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.composer .btn-p{min-height:44px;padding:0 16px;border-radius:12px}
+.tempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13.5px;padding:20px;text-align:center}
+
+/* ---- Contacts ---- */
+.thd,.trow{display:grid;grid-template-columns:1.6fr 1.3fr 1fr .9fr 40px;gap:10px;align-items:center;padding:12px 14px}
+.thd{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.trow{width:100%;text-align:left;border-bottom:1px solid var(--line);font-size:13.5px}
+.trow:hover{background:var(--bg)}
+.trow:last-child{border-bottom:0}
+.cperson{display:flex;align-items:center;gap:10px;min-width:0}
+.cperson b{display:block;font-size:14px}
+.cperson small{color:var(--muted);font-size:12px}
+.tmut{color:var(--muted)}
+.mlabel{display:none;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* ---- Pipeline ---- */
+.board{display:flex;gap:13px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.stage{flex:none;width:262px;scroll-snap-align:start;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;max-height:calc(100vh - var(--tb) - 210px);max-height:calc(100dvh - var(--tb) - 210px);min-height:280px}
+.shead{padding:13px 14px;border-bottom:1px solid var(--line)}
+.shead .sn{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk';font-weight:600;font-size:14px}
+.sdot{width:9px;height:9px;border-radius:50%}
+.shead .sm2{font-size:12px;color:var(--muted);margin-top:3px}
+.sbody{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:9px}
+.deal{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:left;width:100%;box-shadow:0 3px 10px rgba(13,18,48,.05);transition:transform .12s}
+.deal:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.deal b{font-size:13.5px;display:block}
+.deal .dm{font-size:12px;color:var(--muted);margin:3px 0 8px}
+.deal .dv{display:flex;justify-content:space-between;align-items:center}
+.dollar{font-family:'Space Grotesk';font-weight:700;font-size:14px;color:#0c8a5b}
+.addd{border:1.5px dashed #ccd4ec;border-radius:13px;padding:10px;color:var(--muted);font-size:12.5px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+.addd:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ---- Calendar ---- */
+.calhead{display:flex;align-items:center;gap:8px}
+.calhead h3{font-size:16px;min-width:150px;text-align:center}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.dow{text-align:center;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 0}
+.cday{min-height:46px;aspect-ratio:1/.92;border-radius:11px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13.5px;font-weight:500;position:relative}
+.cday:hover{background:var(--bg)}
+.cday.dim{color:#c2c8dd}
+.cday.today{border-color:var(--blue);font-weight:700;color:var(--blue)}
+.cday.sel{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(86,84,255,.35)}
+.cdots{display:flex;gap:3px;height:5px}
+.cdots i{width:5px;height:5px;border-radius:50%;background:var(--violet)}
+.cday.sel .cdots i{background:#fff}
+.appt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:9px}
+.appt:hover{box-shadow:var(--shadow)}
+.atime{font-family:'Space Grotesk';font-weight:700;font-size:13px;color:var(--blue);width:66px;flex:none}
+.appt b{font-size:13.5px;display:block}
+.appt small{color:var(--muted);font-size:12px}
+.st{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:auto;flex:none}
+.s-conf{background:#e2f8ee;color:#0c8a5b}.s-pend{background:#fff3da;color:#a06a08}.s-done{background:#eef0f7;color:#5d6685}
+
+/* ---- Automations ---- */
+.auto-item{display:flex;gap:13px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:11px;box-shadow:var(--shadow)}
+.auto-item .ainfo{flex:1;min-width:0;text-align:left}
+.auto-item b{font-size:14.5px}
+.auto-item .ad{font-size:12.5px;color:var(--muted);margin-top:2px}
+.auto-item .as{font-size:11.5px;font-weight:600;margin-top:6px;display:inline-flex;gap:6px;align-items:center}
+.live{color:#0c8a5b}.paused{color:var(--muted)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(20,184,122,.5);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 7px rgba(20,184,122,0)}100%{box-shadow:0 0 0 0 rgba(20,184,122,0)}}
+.toggle{position:relative;width:46px;height:27px;flex:none;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle i{position:absolute;top:0;left:0;right:0;bottom:0;background:#d6dbee;border-radius:99px;transition:.2s}
+.toggle i::after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.toggle input:checked+i{background:var(--green)}
+.toggle input:checked+i::after{transform:translateX(19px)}
+.flow{max-width:520px;margin:0 auto;padding:8px 0 24px}
+.node{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;width:100%;text-align:left;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s,transform .2s}
+.node:hover{border-color:#cfd6ec}
+.node.run{border-color:var(--green);box-shadow:0 0 0 4px rgba(20,184,122,.15);transform:scale(1.015)}
+.node .nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.node .nk{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.node b{font-size:14px;display:block;margin:1px 0 2px}
+.node small{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.conn{width:2.5px;height:26px;background:linear-gradient(#c5cdea,#aab6e6);margin:0 auto;border-radius:2px;position:relative}
+.conn::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#aab6e6}
+
+/* ---- Marketing / Funnels / Reviews ---- */
+.camp{display:flex;gap:13px;align-items:center;width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:11px;box-shadow:var(--shadow)}
+.camp:hover{box-shadow:var(--shadow2)}
+.camp .cmic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.camp b{font-size:14.5px}
+.camp .cm{font-size:12.5px;color:var(--muted);margin-top:2px}
+.cstats{display:flex;gap:14px;margin-left:auto;flex:none}
+.cstat{text-align:center}
+.cstat b{font-family:'Space Grotesk';font-size:15px;display:block}
+.cstat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.fstep{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 4px;border:0;border-bottom:1px dashed var(--line)}
+.fstep:last-child{border-bottom:0}
+.fstep:hover .fbar i{filter:brightness(1.12)}
+.fnum{width:26px;height:26px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink2);flex:none}
+.fmain{flex:1;min-width:0}
+.fmain b{font-size:13.5px}
+.fbar{height:9px;background:var(--bg);border-radius:99px;margin-top:6px;overflow:hidden}
+.fbar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+.fnums{flex:none;text-align:right}
+.fnums b{font-family:'Space Grotesk';font-size:14px;display:block}
+.fnums span{font-size:11px;color:var(--muted)}
+.review{padding:13px 0;border-bottom:1px solid var(--line)}
+.review:last-child{border-bottom:0}
+.rtop{display:flex;align-items:center;gap:10px}
+.stars{color:var(--amber);font-size:13px;letter-spacing:1px}
+.rtxt{font-size:13.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.rreply{margin-top:9px;background:var(--bg);border-radius:11px;padding:9px 12px;font-size:12.5px;color:var(--muted)}
+.rreply b{color:var(--ink2)}
+.bigstar{font-family:'Space Grotesk';font-size:38px;font-weight:700;line-height:1}
+
+/* ---- Reports ---- */
+.pills{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
+.pillbtn{padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pillbtn.on{background:var(--ink);color:#fff}
+canvas.chart{width:100%;height:210px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:12.5px;color:var(--ink2)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+
+/* ---- Settings / About ---- */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:#fff;min-height:46px}
+.field textarea{min-height:80px;resize:vertical}
+.intg,.team-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
+.intg:last-child,.team-row:last-child{border-bottom:0}
+.intg .iic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none}
+.intg b,.team-row b{font-size:13.5px;display:block}
+.intg small,.team-row small{font-size:12px;color:var(--muted)}
+.about-card{position:relative;text-align:left}
+.about-card .aic{margin-bottom:10px;width:40px;height:40px;border-radius:12px}
+.about-card p{font-size:13px;color:var(--muted);margin:4px 0 12px;line-height:1.55}
+.hero{background:linear-gradient(115deg,#0d1230,#1d2657 60%,#3b2d72);color:#fff;border-radius:20px;padding:28px 24px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(122,59,255,.5),transparent 65%);top:-130px;right:-80px}
+.hero h2{font-size:24px;line-height:1.25;max-width:560px;position:relative;z-index:1}
+.hero p{color:rgba(255,255,255,.78);font-size:14px;margin-top:10px;max-width:600px;position:relative;z-index:1;line-height:1.6}
+.hero .stat-line{margin-top:16px;position:relative;z-index:1}
+.hero .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff}
+
+/* ---- Modal & toast ---- */
+.mback{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,13,35,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0}
+.mback.show{display:flex}
+.modal{background:#fff;width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:slideUp .28s ease;position:relative}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.mclose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);background:var(--bg)}
+.modal h3{font-size:17px;margin-bottom:4px;padding-right:40px}
+.modal .msub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.mrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.mrow .btn{flex:1;justify-content:center;min-width:130px}
+.stagepick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.stagepick .btn{justify-content:center}
+.minfo{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.minfo .ic{color:var(--muted)}
+.emailprev{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
+.ephead{background:var(--bg);padding:10px 14px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.epbody{padding:18px 16px;text-align:center}
+.epbody .ehero{background:var(--grad);color:#fff;border-radius:12px;padding:22px 14px;font-family:'Space Grotesk';font-weight:700;font-size:19px;line-height:1.3}
+.epbody p{font-size:13px;color:var(--ink2);margin:13px 0}
+.epbtn{display:inline-block;background:var(--ink);color:#fff;border-radius:10px;padding:11px 22px;font-weight:700;font-size:13px}
+.pagemock{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.pm-bar{display:flex;gap:5px;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.pm-bar i{width:9px;height:9px;border-radius:50%;background:#d6dbee}
+.pm-hero{background:linear-gradient(120deg,#1d2657,#3b2d72);color:#fff;padding:26px 16px;text-align:center}
+.pm-hero b{font-family:'Space Grotesk';font-size:18px;display:block}
+.pm-hero span{font-size:12px;opacity:.8}
+.pm-body{padding:14px;display:grid;gap:8px}
+.pm-in{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.pm-btn{height:42px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:var(--ink);color:#fff;border-radius:13px;padding:13px 16px;font-size:13.5px;font-weight:500;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow2);animation:slideUp .25s ease}
+.toast .ic{color:#3ed29a}
+
+/* ---- Responsive ---- */
+@media(min-width:641px){
+  .mback{align-items:center;padding:20px}
+  .modal{border-radius:20px;animation:popIn .22s ease}
+  @keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);box-shadow:30px 0 60px rgba(10,13,35,.3)}
+  .sidebar.open{transform:none}
+  #menuBtn{display:grid}
+  .search input{width:44vw}
+}
+@media(max-width:640px){
+  #content{padding:14px 12px 30px}
+  .g3,.g2{grid-template-columns:1fr}
+  .span2{grid-column:auto}
+  .g4{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi .kv{font-size:22px}
+  .tb-title small{display:none}
+  .search input{width:38vw;min-width:120px}
+  .vhead h2{font-size:19px}
+  /* chats: single pane */
+  .chatwrap{height:calc(100vh - var(--tb) - 118px);height:calc(100dvh - var(--tb) - 118px)}
+  .chatlist{width:100%;border-right:0}
+  .thread{display:none}
+  .chatwrap.showthread .chatlist{display:none}
+  .chatwrap.showthread .thread{display:flex}
+  #backChats{display:grid}
+  /* contacts become cards */
+  .thd{display:none}
+  .trow{grid-template-columns:1fr;gap:7px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;box-shadow:var(--shadow);padding:14px}
+  .trow:last-child{border-bottom:1px solid var(--line)}
+  .mlabel{display:block}
+  .trow .chev{display:none}
+  .stage{width:240px;max-height:none;min-height:240px}
+  .cstats{gap:10px}
+  .cstat:nth-child(3){display:none}
+  .hero h2{font-size:20px}
+  .calhead h3{min-width:0;font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.3 0-2.6-.3-3.7-.8L3 21l2-5.1A8.3 8.3 0 1 1 21 11.5z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><path d="M4 4h4.5v16H4z"/><path d="M9.8 4h4.5v11H9.8z"/><path d="M15.6 4H20v7h-4.4z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3.5 14H10l-1 8 9.5-12H12z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M21 7l-9 6.3L3 7"/></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3.5 4h17l-6.6 7.8V18l-3.8 2.4v-8.6z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l3 6.2 6.8 1-4.9 4.8 1.2 6.8L12 18l-6.1 3.3 1.2-6.8-4.9-4.8 6.8-1z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5h16"/><path d="M7 20.5v-6M12 20.5V7.5M17 20.5v-9.5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 7.5-2.5 7.5h17S18 15 18 8.5"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M17.5 6.5l-11 11M6.5 6.5l11 11"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 15 21l-4-8-8-4z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.6a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L7.4 9.4a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5.5"/><path d="M12 18.5 5.5 12 12 5.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.8-4-9s1.4-6.4 4-9z"/></symbol>
+</svg>
+
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand" data-go="v-dash">
+      <div class="logo">S</div>
+      <div><b id="brandName">Sunrise Fitness Studio</b><span>Sample preview</span></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-sec">Your business</div>
+      <button class="nav-item on" data-view="v-dash"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button>
+      <button class="nav-item" data-view="v-chats"><svg class="ic"><use href="#i-chat"/></svg>Conversations <span class="badge" id="navUnread" style="margin-left:auto">3</span></button>
+      <button class="nav-item" data-view="v-contacts"><svg class="ic"><use href="#i-users"/></svg>Contacts</button>
+      <button class="nav-item" data-view="v-pipe"><svg class="ic"><use href="#i-board"/></svg>Sales pipeline</button>
+      <button class="nav-item" data-view="v-cal"><svg class="ic"><use href="#i-cal"/></svg>Calendar</button>
+      <div class="nav-sec">Grow on autopilot</div>
+      <button class="nav-item" data-view="v-auto"><svg class="ic"><use href="#i-bolt"/></svg>Automations</button>
+      <button class="nav-item" data-view="v-mkt"><svg class="ic"><use href="#i-mail"/></svg>Email marketing</button>
+      <button class="nav-item" data-view="v-fun"><svg class="ic"><use href="#i-funnel"/></svg>Funnels &amp; pages</button>
+      <button class="nav-item" data-view="v-rev"><svg class="ic"><use href="#i-star"/></svg>Reviews</button>
+      <div class="nav-sec">Insights</div>
+      <button class="nav-item" data-view="v-rep"><svg class="ic"><use href="#i-chart"/></svg>Reports</button>
+      <button class="nav-item" data-view="v-set"><svg class="ic"><use href="#i-gear"/></svg>Settings</button>
+      <div class="nav-sec">Help</div>
+      <button class="nav-item" data-view="v-about"><svg class="ic"><use href="#i-info"/></svg>About this sample</button>
+    </nav>
+    <div class="side-foot">Sample build by <b>Mahadev Automations &amp; Marketing</b><br>All names and numbers are demo data.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="iconbtn" id="menuBtn" aria-label="Open menu"><svg class="ic lg"><use href="#i-menu"/></svg></button>
+      <div class="tb-title" id="pageTitle">Dashboard<small id="pageSub">Everything in one place</small></div>
+      <div class="search">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input id="searchIn" type="search" placeholder="Search contacts..." autocomplete="off">
+        <div class="pop" id="searchPop"></div>
+      </div>
+      <button class="iconbtn" id="bellBtn" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><span class="dot" id="bellDot"></span>
+      </button>
+      <div class="pop" id="bellPop" style="top:56px;right:60px"></div>
+      <button class="avatar" id="avatarBtn" title="Your profile (opens Settings)">RK</button>
+    </header>
+
+    <div class="banner" id="banner">
+      <span>👋 <b>Sample preview</b> — this is how your GoHighLevel can look once it's set up. Everything is clickable, go explore.</span>
+      <button class="lnk" data-go="v-about">Learn more</button>
+      <button class="x iconbtn" id="bannerX" aria-label="Hide banner" style="width:30px;height:30px"><svg class="ic sm"><use href="#i-x"/></svg></button>
+    </div>
+
+    <main id="content">
+      <div class="wrap">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view on" id="v-dash">
+        <div class="vhead">
+          <div><h2 id="dashHello">Good morning 👋</h2><p>Here's how the studio is doing this month.</p></div>
+          <div class="vactions">
+            <button class="btn" data-go="v-rep"><svg class="ic sm"><use href="#i-chart"/></svg>View reports</button>
+            <button class="btn btn-p" data-qa="contact"><svg class="ic sm"><use href="#i-plus"/></svg>Add contact</button>
+          </div>
+        </div>
+
+        <div class="grid g4" style="margin-bottom:14px">
+          <button class="card kpi" data-go="v-contacts">
+            <span class="delta up">▲ 12%</span>
+            <div class="kic bg-blue"><svg class="ic"><use href="#i-users"/></svg></div>
+            <div class="kv num">86</div><div class="kl">New leads this month</div>
+          </button>
+          <button class="card kpi" data-go="v-cal">
+            <span class="delta up">▲ 8%</span>
+            <div class="kic bg-vio"><svg class="ic"><use href="#i-cal"/></svg></div>
+            <div class="kv num">54</div><div class="kl">Appointments booked</div>
+          </button>
+          <button class="card kpi" data-go="v-pipe">
+            <span class="delta up">▲ 21%</span>
+            <div class="kic bg-grn"><svg class="ic"><use href="#i-board"/></svg></div>
+            <div class="kv num" id="kpiPipe">$12,460</div><div class="kl">Deals in your pipeline</div>
+          </button>
+          <button class="card kpi" data-go="v-rev">
+            <span class="delta up">▲ 31</span>
+            <div class="kic bg-amb"><svg class="ic"><use href="#i-star"/></svg></div>
+            <div class="kv num">4.8 ★</div><div class="kl">Google rating · 132 reviews</div>
+          </button>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:14px">
+          <div class="card span2">
+            <div class="chead"><div><h3>Leads coming in</h3><div class="sub">Last 14 days · from ads, Google and your website</div></div><span class="pill"><i class="pulse"></i>&nbsp;Live</span></div>
+            <canvas id="miniChart" class="chart" style="height:170px"></canvas>
+          </div>
+          <div class="card">
+            <div class="chead"><h3>Today's bookings</h3><button class="btn sm" data-go="v-cal">Open calendar</button></div>
+            <div id="todayList"></div>
+          </div>
+        </div>
+
+        <div class="grid g3">
+          <div class="card span2">
+            <div class="chead"><h3>What just happened</h3><span class="sub">Live activity</span></div>
+            <div id="actList"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px">Quick actions</h3>
+            <div class="grid g2" style="gap:9px">
+              <button class="qa" data-qa="contact"><span class="aic bg-blue"><svg class="ic"><use href="#i-plus"/></svg></span>Add a contact</button>
+              <button class="qa" data-go="v-chats"><span class="aic bg-grn"><svg class="ic"><use href="#i-chat"/></svg></span>Send a message</button>
+              <button class="qa" data-qa="booking"><span class="aic bg-vio"><svg class="ic"><use href="#i-cal"/></svg></span>Book a session</button>
+              <button class="qa" data-go="v-auto"><span class="aic bg-amb"><svg class="ic"><use href="#i-bolt"/></svg></span>Automations</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONVERSATIONS ============ -->
+      <section class="view" id="v-chats">
+        <div class="vhead">
+          <div><h2>Conversations</h2><p>Texts, WhatsApp, Facebook and email — all replies land in one inbox.</p></div>
+        </div>
+        <div class="chatwrap" id="chatWrap">
+          <div class="chatlist">
+            <div class="chtabs" id="chTabs">
+              <button class="chtab on" data-ch="all">All</button>
+              <button class="chtab" data-ch="sms">Text</button>
+              <button class="chtab" data-ch="wa">WhatsApp</button>
+              <button class="chtab" data-ch="fb">Facebook</button>
+              <button class="chtab" data-ch="em">Email</button>
+            </div>
+            <div class="clist" id="chatList"></div>
+          </div>
+          <div class="thread">
+            <div class="thead" id="threadHead" style="display:none">
+              <button class="iconbtn" id="backChats" aria-label="Back"><svg class="ic"><use href="#i-back"/></svg></button>
+              <div class="cav" id="thAv">A</div>
+              <div style="min-width:0"><div class="tn" id="thName"></div><div class="ts" id="thSub"></div></div>
+              <button class="btn sm" id="thContactBtn" style="margin-left:auto">View contact</button>
+            </div>
+            <div class="tempty" id="threadEmpty"><svg class="ic lg" style="width:34px;height:34px;color:#b6bdd4"><use href="#i-chat"/></svg>Pick a conversation on the left to read and reply.<br>Try sending a message — you'll get a sample auto-reply.</div>
+            <div class="tbody" id="threadBody" style="display:none"></div>
+            <div class="composer" id="composer" style="display:none">
+              <input id="msgIn" placeholder="Type a reply..." autocomplete="off">
+              <button class="btn-p btn" id="sendBtn" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACTS ============ -->
+      <section class="view" id="v-contacts">
+        <div class="vhead">
+          <div><h2>Contacts</h2><p id="ctCount">Every lead and member, with their full history in one place.</p></div>
+          <div class="vactions">
+            <button class="btn btn-p" id="addContactBtn"><svg class="ic sm"><use href="#i-plus"/></svg>Add contact</button>
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:13px 14px;border-bottom:1px solid var(--line)">
+            <div class="search" style="width:100%"><svg class="ic"><use href="#i-search"/></svg><input id="ctSearch" type="search" placeholder="Search by name, phone or email..." style="width:100%;max-width:100%"></div>
+          </div>
+          <div class="thd"><span>Name</span><span>Contact details</span><span>Where they came from</span><span>Status</span><span></span></div>
+          <div id="ctList"></div>
+        </div>
+      </section>
+
+      <!-- ============ PIPELINE ============ -->
+      <section class="view" id="v-pipe">
+        <div class="vhead">
+          <div><h2>Sales pipeline</h2><p>Watch every lead move from "just asked" to "paid member". Tap a card to move it.</p></div>
+          <div class="vactions"><span class="pill" id="pipeTotal"></span></div>
+        </div>
+        <div class="board" id="board"></div>
+      </section>
+
+      <!-- ============ CALENDAR ============ -->
+      <section class="view" id="v-cal">
+        <div class="vhead">
+          <div><h2>Calendar</h2><p>Bookings made from your website land here automatically, with reminders sent for you.</p></div>
+          <div class="vactions"><button class="btn btn-p" id="newBookingBtn"><svg class="ic sm"><use href="#i-plus"/></svg>New booking</button></div>
+        </div>
+        <div class="grid g3">
+          <div class="card span2">
+            <div class="chead">
+              <div class="calhead">
+                <button class="iconbtn" id="calPrev" aria-label="Previous month"><svg class="ic"><use href="#i-back"/></svg></button>
+                <h3 id="calTitle"></h3>
+                <button class="iconbtn" id="calNext" aria-label="Next month" style="transform:rotate(180deg)"><svg class="ic"><use href="#i-back"/></svg></button>
+              </div>
+              <span class="pill">Synced with Google Calendar</span>
+            </div>
+            <div class="calgrid" id="calGrid"></div>
+          </div>
+          <div class="card">
+            <div class="chead"><h3 id="dayTitle">Today</h3></div>
+            <div id="dayList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AUTOMATIONS ============ -->
+      <section class="view" id="v-auto">
+        <div id="autoMain">
+          <div class="vhead">
+            <div><h2>Automations</h2><p>Little robots that follow up, remind and ask for reviews — so nothing slips through.</p></div>
+            <div class="vactions"><button class="btn btn-p" id="newAutoBtn"><svg class="ic sm"><use href="#i-plus"/></svg>New automation</button></div>
+          </div>
+          <div id="autoList"></div>
+        </div>
+        <div id="autoDetail" style="display:none">
+          <div class="vhead">
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="iconbtn" id="flowBack" style="background:#fff;border:1px solid var(--line)"><svg class="ic"><use href="#i-back"/></svg></button>
+              <div><h2 id="flowName" style="font-size:18px"></h2><p id="flowSub"></p></div>
+            </div>
+            <div class="vactions">
+              <button class="btn" id="flowTest"><svg class="ic sm"><use href="#i-play"/></svg>Run a test</button>
+              <label class="toggle" title="Turn on or off"><input type="checkbox" id="flowToggle"><i></i></label>
+            </div>
+          </div>
+          <div class="flow" id="flowNodes"></div>
+        </div>
+      </section>
+
+      <!-- ============ EMAIL MARKETING ============ -->
+      <section class="view" id="v-mkt">
+        <div class="vhead">
+          <div><h2>Email marketing</h2><p>Send offers and newsletters to your whole list, and see exactly who opened them.</p></div>
+          <div class="vactions"><button class="btn btn-p" id="newCampBtn"><svg class="ic sm"><use href="#i-plus"/></svg>New campaign</button></div>
+        </div>
+        <div id="campList"></div>
+      </section>
+
+      <!-- ============ FUNNELS ============ -->
+      <section class="view" id="v-fun">
+        <div class="vhead">
+          <div><h2>Funnels &amp; pages</h2><p>The simple web pages that turn ad clicks into booked appointments. Tap a step to preview its page.</p></div>
+        </div>
+        <div class="grid g2" id="funList"></div>
+      </section>
+
+      <!-- ============ REVIEWS ============ -->
+      <section class="view" id="v-rev">
+        <div class="vhead">
+          <div><h2>Reviews</h2><p>Happy customers get a friendly text asking for a Google review — automatically.</p></div>
+          <div class="vactions"><button class="btn btn-p" id="askReviewBtn"><svg class="ic sm"><use href="#i-send"/></svg>Ask for a review</button></div>
+        </div>
+        <div class="grid g3" style="margin-bottom:14px">
+          <div class="card" style="text-align:center">
+            <div class="bigstar">4.8<span style="font-size:20px;color:var(--amber)"> ★</span></div>
+            <div class="sub" style="margin-top:6px">Average Google rating</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="bigstar num" id="revNew">31</div>
+            <div class="sub" style="margin-top:6px">New reviews this month</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="bigstar num" id="revSent">86</div>
+            <div class="sub" style="margin-top:6px">Review invites sent this month</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chead"><h3>Latest reviews</h3><span class="pill">From Google</span></div>
+          <div id="revList"></div>
+        </div>
+      </section>
+
+      <!-- ============ REPORTS ============ -->
+      <section class="view" id="v-rep">
+        <div class="vhead">
+          <div><h2>Reports</h2><p>Plain answers to "is this working?" — where leads come from and what they're worth.</p></div>
+          <div class="vactions">
+            <div class="pills" id="repPills">
+              <button class="pillbtn" data-r="7">7 days</button>
+              <button class="pillbtn on" data-r="30">30 days</button>
+              <button class="pillbtn" data-r="90">90 days</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid g4" style="margin-bottom:14px" id="repKpis"></div>
+        <div class="grid g3">
+          <div class="card span2">
+            <div class="chead"><div><h3>Leads over time</h3><div class="sub" id="lineSub"></div></div></div>
+            <canvas id="chLine" class="chart"></canvas>
+          </div>
+          <div class="card">
+            <div class="chead"><h3>Where leads come from</h3></div>
+            <canvas id="chDonut" class="chart" style="height:180px"></canvas>
+            <div class="legend" id="donutLegend"></div>
+          </div>
+          <div class="card span2">
+            <div class="chead"><div><h3>Money collected</h3><div class="sub">Memberships and sessions paid online</div></div></div>
+            <canvas id="chBars" class="chart"></canvas>
+          </div>
+          <div class="card">
+            <div class="chead"><h3>Good to know</h3></div>
+            <div id="repNotes"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" id="v-set">
+        <div class="vhead"><div><h2>Settings</h2><p>Your business details, your team, and the tools connected to your account.</p></div></div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="chead"><h3>Business profile</h3></div>
+            <div class="field"><label>Business name</label><input id="setName" value="Sunrise Fitness Studio"></div>
+            <div class="field"><label>Phone</label><input id="setPhone" value="+1 (555) 014-2236"></div>
+            <div class="field"><label>Email</label><input id="setEmail" value="hello@sunrisefitness.com"></div>
+            <div class="field"><label>Address</label><input id="setAddr" value="218 Harbor Lane, Springfield"></div>
+            <button class="btn btn-p full" id="saveBiz"><svg class="ic sm"><use href="#i-check"/></svg>Save changes</button>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="chead"><h3>Your team</h3><button class="btn sm" id="addTeam"><svg class="ic sm"><use href="#i-plus"/></svg>Invite</button></div>
+              <div id="teamList"></div>
+            </div>
+            <div class="card">
+              <div class="chead"><h3>Connected tools</h3><span class="sub">Tap to connect or disconnect</span></div>
+              <div id="intgList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="view" id="v-about">
+        <div class="hero">
+          <span class="pill" style="margin-bottom:12px">Sample project · not a live account</span>
+          <h2>This is a preview of how your GoHighLevel can look when it's fully set up.</h2>
+          <p>One login for your leads, messages, bookings, follow-ups and reviews. Every name and number here is sample data, and every button is clickable — tap around the way your team would on a normal Tuesday.</p>
+          <div class="stat-line">
+            <span class="pill">📥 One inbox</span><span class="pill">⚡ Follow-up on autopilot</span><span class="pill">📅 Self-serve bookings</span><span class="pill">⭐ More Google reviews</span>
+          </div>
+        </div>
+        <div class="grid g3" id="aboutGrid"></div>
+        <div class="card" style="margin-top:14px">
+          <h3>What happens in a real setup</h3>
+          <p class="sub" style="margin:8px 0 0;line-height:1.7">In your live account, this gets connected to your real phone number, email, website forms, ad accounts and Google profile. The automations you saw run on actual leads, the calendar syncs with your team's real availability, and the reports show your real money. This sample exists so you can see the finished picture before we build it.<br><br><b style="color:var(--ink)">Prepared by Mahadev Automations &amp; Marketing</b> — built as a free preview for you.</p>
+        </div>
+      </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="mback" id="mback"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), $$=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+const COLS=['bg-blue','bg-vio','bg-grn','bg-amb','bg-red','bg-sky'];
+const money=n=>'$'+n.toLocaleString('en-US');
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const ymd=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MIN=t=>{const m=t.match(/(\d+):(\d+)\s*(AM|PM)/i);if(!m)return 0;let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+ +m[2]};
+const nowStr=()=>{const d=new Date();let h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML='<svg class="ic sm"><use href="#i-check"/></svg><span>'+msg+'</span>';$('#toasts').append(t);setTimeout(()=>{t.style.transition='opacity .3s';t.style.opacity='0';setTimeout(()=>t.remove(),320)},2700)}
+function openModal(html){$('#modal').innerHTML='<button class="mclose" data-mclose aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>'+html;$('#mback').classList.add('show')}
+function closeModal(){$('#mback').classList.remove('show')}
+$('#mback').addEventListener('click',e=>{if(e.target.id==='mback')closeModal()});
+$('#modal').addEventListener('click',e=>{
+  if(e.target.closest('[data-mclose]'))closeModal();
+  const g=e.target.closest('[data-mgo]');if(g){closeModal();setView(g.dataset.mgo)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer()}});
+
+/* ================= data ================= */
+const biz={name:'Sunrise Fitness Studio'};
+const TAGC={'Hot lead':'t-hot','New lead':'t-new','Member':'t-mem','Trial booked':'t-trial','Past member':'t-past'};
+const C=[
+ {id:'c1',n:'Aarav Mehta',p:'+1 (555) 201-8841',e:'aarav.m@gmail.com',src:'Facebook ad',tag:'Hot lead',last:'2h ago',notes:['Asked about 6-month plan pricing.']},
+ {id:'c2',n:'Priya Sharma',p:'+1 (555) 318-2210',e:'priya.sh@gmail.com',src:'Google search',tag:'Member',last:'1d ago',notes:['Prefers Saturday morning classes.']},
+ {id:'c3',n:'Daniel Carter',p:'+1 (555) 440-9982',e:'dan.carter@outlook.com',src:'Instagram',tag:'New lead',last:'3h ago',notes:[]},
+ {id:'c4',n:'Sofia Lim',p:'+1 (555) 287-6105',e:'sofia.lim@yahoo.com',src:'Website form',tag:'Trial booked',last:'30m ago',notes:['Consultation booked for 11:30 AM.']},
+ {id:'c5',n:'Marcus Reid',p:'+1 (555) 612-7733',e:'marcus.r@gmail.com',src:'Missed call',tag:'Hot lead',last:'1h ago',notes:['Auto text-back replied within 30 seconds.']},
+ {id:'c6',n:'Neha Kapoor',p:'+1 (555) 905-3148',e:'neha.k@gmail.com',src:'Referral',tag:'Trial booked',last:'5h ago',notes:[]},
+ {id:'c7',n:'James Walker',p:'+1 (555) 733-0264',e:'j.walker@gmail.com',src:'Walk-in',tag:'Member',last:'2d ago',notes:['Interested in a plan for his office team.']},
+ {id:'c8',n:'Aisha Khan',p:'+1 (555) 528-4471',e:'aisha.khan@gmail.com',src:'Facebook ad',tag:'New lead',last:'6h ago',notes:[]},
+ {id:'c9',n:'Oliver Grant',p:'+1 (555) 364-8820',e:'oliver.g@gmail.com',src:'Google search',tag:'Past member',last:'12d ago',notes:['Membership lapsed in March. In win-back list.']},
+ {id:'c10',n:'Meera Nair',p:'+1 (555) 471-5096',e:'meera.n@gmail.com',src:'Referral',tag:'Member',last:'4d ago',notes:[]}
+];
+const cById=id=>C.find(c=>c.id===id);
+const ccol=id=>COLS[Math.max(C.findIndex(c=>c.id===id),0)%COLS.length];
+
+const CHN={sms:['Text message','S','x-sms'],wa:['WhatsApp','W','x-wa'],fb:['Facebook','f','x-fb'],em:['Email','@','x-em']};
+const CHATS=[
+ {id:'h1',cid:'c1',ch:'sms',time:'2m',unread:true,replied:false,msgs:[
+   {f:'t',x:"Hi! Saw your ad — what's included in the free trial?",tm:'9:41 AM'},
+   {f:'m',x:'Hey Aarav! The trial gives you 3 classes plus a fitness assessment. Want me to book you in?',tm:'9:44 AM'},
+   {f:'t',x:'Yes please, this week if possible 🙏',tm:'9:45 AM'}]},
+ {id:'h2',cid:'c4',ch:'wa',time:'30m',unread:true,replied:false,msgs:[
+   {f:'t',x:'Hi, I booked the 11:30 consultation — is there parking nearby?',tm:'10:02 AM'}]},
+ {id:'h3',cid:'c5',ch:'sms',time:'1h',unread:true,replied:false,msgs:[
+   {f:'m',x:'Sorry we missed your call! This is Sunrise Fitness — how can we help? 💪',tm:'9:12 AM'},
+   {f:'t',x:'Oh hi! I was calling to ask about personal training prices.',tm:'9:20 AM'}]},
+ {id:'h4',cid:'c3',ch:'fb',time:'3h',unread:false,replied:true,msgs:[
+   {f:'t',x:'Is the 6-week challenge beginner friendly?',tm:'7:05 AM'},
+   {f:'m',x:'100% — most people who join have never trained before. Want the details?',tm:'7:11 AM'},
+   {f:'t',x:'Yes!',tm:'7:12 AM'},
+   {f:'m',x:'Sending them over now 👍',tm:'7:13 AM'}]},
+ {id:'h5',cid:'c2',ch:'em',time:'1d',unread:false,replied:true,msgs:[
+   {f:'t',x:'Invoice for June received — thank you!',tm:'Yesterday'},
+   {f:'m',x:'Anytime Priya — see you at Saturday bootcamp!',tm:'Yesterday'}]},
+ {id:'h6',cid:'c6',ch:'wa',time:'5h',unread:false,replied:true,msgs:[
+   {f:'t',x:'Confirmed for tomorrow 10am 🙌',tm:'5:30 AM'},
+   {f:'m',x:'Perfect, Neha! A reminder will reach you 2 hours before.',tm:'5:32 AM'}]}
+];
+
+const STAGES=[{k:'new',n:'New leads',c:'#3b6bff'},{k:'cont',n:'Contacted',c:'#19a7d8'},{k:'trial',n:'Trial booked',c:'#f5a524'},{k:'offer',n:'Offer sent',c:'#7a3bff'},{k:'won',n:'Won 🎉',c:'#14b87a'}];
+let DEALS=[
+ {id:'d1',cid:'c1',v:540,note:'6-month plan',st:'new'},
+ {id:'d2',cid:'c8',v:189,note:'Intro month + 2 PT sessions',st:'new'},
+ {id:'d3',cid:'c3',v:540,note:'6-month plan',st:'new'},
+ {id:'d4',cid:'c5',v:1160,note:'Annual plan + PT pack',st:'cont'},
+ {id:'d5',cid:'c9',v:420,note:'Comeback offer · 3 months',st:'cont'},
+ {id:'d6',cid:'c4',v:189,note:'Trial → intro month',st:'trial'},
+ {id:'d7',cid:'c6',v:540,note:'6-month plan',st:'trial'},
+ {id:'d8',cid:'c10',v:1440,note:'PT pack · 12 sessions',st:'offer'},
+ {id:'d9',cid:'c7',v:2400,note:'Corporate · 5 staff',st:'offer'},
+ {id:'d10',cid:'c2',v:960,note:'Annual plan',st:'won'}
+];
+
+let APPTS=[
+ {d:0,t:'9:00 AM',cid:'c1',type:'Trial session',st:'conf'},
+ {d:0,t:'11:30 AM',cid:'c4',type:'Consultation',st:'pend'},
+ {d:0,t:'5:00 PM',cid:'c5',type:'Personal training',st:'conf'},
+ {d:-1,t:'10:00 AM',cid:'c2',type:'Personal training',st:'done'},
+ {d:1,t:'10:00 AM',cid:'c6',type:'Trial session',st:'conf'},
+ {d:2,t:'4:30 PM',cid:'c7',type:'Personal training',st:'conf'},
+ {d:4,t:'9:30 AM',cid:'c8',type:'Consultation',st:'pend'},
+ {d:6,t:'6:00 PM',cid:'c10',type:'Personal training',st:'conf'},
+ {d:8,t:'10:30 AM',cid:'c3',type:'Trial session',st:'pend'},
+ {d:11,t:'7:00 AM',cid:'c2',type:'HIIT class',st:'conf'}
+].map(function(a,i){a.id='p'+i;a.dt=addDays(TODAY,a.d);return a});
+const NTYPE={conf:['Confirmed','s-conf'],pend:['Waiting to confirm','s-pend'],done:['Done','s-done']};
+
+/* ================= navigation ================= */
+const META={
+ 'v-dash':['Dashboard','Everything in one place'],'v-chats':['Conversations','One inbox for every channel'],
+ 'v-contacts':['Contacts','Your full customer list'],'v-pipe':['Sales pipeline','From lead to paying member'],
+ 'v-cal':['Calendar','Bookings and reminders'],'v-auto':['Automations','Follow-up on autopilot'],
+ 'v-mkt':['Email marketing','Offers and newsletters'],'v-fun':['Funnels & pages','Ad click to booked call'],
+ 'v-rev':['Reviews','Your Google reputation'],'v-rep':['Reports','Is it working?'],
+ 'v-set':['Settings','Business, team & tools'],'v-about':['About this sample','What you are looking at']};
+function setView(id){
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  $$('.nav-item').forEach(b=>b.classList.toggle('on',b.dataset.view===id));
+  const m=META[id]||['',''];
+  $('#pageTitle').innerHTML=esc(m[0])+'<small>'+esc(m[1])+'</small>';
+  closeDrawer();closePops();$('#content').scrollTop=0;
+  if(id==='v-dash')setTimeout(drawMini,40);
+  if(id==='v-rep')setTimeout(drawReports,40);
+  if(id==='v-cal'){renderCal();renderDay()}
+  if(id==='v-auto')showAutoList();
+}
+document.addEventListener('click',e=>{
+  const nv=e.target.closest('.nav-item');if(nv){setView(nv.dataset.view);return}
+  const g=e.target.closest('[data-go]');if(g){setView(g.dataset.go);return}
+  const qa=e.target.closest('[data-qa]');
+  if(qa){qa.dataset.qa==='contact'?addContactModal():bookingModal();return}
+});
+function closeDrawer(){$('#sidebar').classList.remove('open');$('#scrim').classList.remove('show')}
+$('#menuBtn').onclick=()=>{$('#sidebar').classList.add('open');$('#scrim').classList.add('show')};
+$('#scrim').onclick=closeDrawer;
+$('#bannerX').onclick=()=>$('#banner').style.display='none';
+$('#avatarBtn').onclick=()=>{setView('v-set')};
+
+/* ---- search + notifications ---- */
+function closePops(){$('#searchPop').classList.remove('show');$('#bellPop').classList.remove('show')}
+$('#searchIn').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase(),pop=$('#searchPop');
+  if(!q){pop.classList.remove('show');return}
+  const hits=C.filter(c=>(c.n+c.e+c.p).toLowerCase().includes(q)).slice(0,5);
+  pop.innerHTML=hits.length?hits.map(c=>'<button class="pi" data-open-contact="'+c.id+'"><span class="cav '+ccol(c.id)+'" style="width:32px;height:32px;font-size:11px">'+ini(c.n)+'</span><span><b>'+esc(c.n)+'</b><small>'+esc(c.p)+'</small></span></button>').join(''):'<div class="empty">No contact found — try "Aarav" or "Priya"</div>';
+  pop.classList.add('show');
+});
+let NOTIFS=[
+ {ic:'i-chat',c:'bg-blue',t:'New text from Aarav Mehta',m:'"Yes please, this week if possible 🙏"',v:'v-chats'},
+ {ic:'i-star',c:'bg-amb',t:'New 5★ Google review',m:'Priya Sharma just left a review',v:'v-rev'},
+ {ic:'i-cal',c:'bg-vio',t:'New booking from your website',m:'Sofia Lim · consultation at 11:30 AM',v:'v-cal'},
+ {ic:'i-bolt',c:'bg-grn',t:'Automation did its job',m:'Missed-call text-back replied to Marcus Reid',v:'v-auto'}];
+$('#bellBtn').onclick=e=>{e.stopPropagation();const p=$('#bellPop');
+  p.innerHTML='<div style="padding:8px 10px 4px;font-weight:700;font-size:13px">Notifications</div>'+NOTIFS.map((n,i)=>'<button class="pi" data-notif="'+i+'"><span class="aic '+n.c+'" style="width:32px;height:32px"><svg class="ic sm"><use href="#'+n.ic+'"/></svg></span><span><b style="font-size:13px">'+n.t+'</b><small>'+n.m+'</small></span></button>').join('');
+  p.classList.toggle('show');$('#searchPop').classList.remove('show');$('#bellDot').style.display='none';};
+document.addEventListener('click',e=>{
+  const oc=e.target.closest('[data-open-contact]');
+  if(oc){closePops();$('#searchIn').value='';setView('v-contacts');openContact(oc.dataset.openContact);return}
+  const nt=e.target.closest('[data-notif]');
+  if(nt){closePops();setView(NOTIFS[nt.dataset.notif].v);return}
+  if(!e.target.closest('.search')&&!e.target.closest('#bellPop')&&!e.target.closest('#bellBtn'))closePops();
+});
+
+/* ================= dashboard ================= */
+const hrNow=new Date().getHours();
+$('#dashHello').textContent=hrNow<12?'Good morning 👋':hrNow<17?'Good afternoon 👋':'Good evening 👋';
+const ACTS=[
+ {ic:'i-bolt',c:'bg-grn',t:'Automation replied to Marcus Reid',m:'Missed-call text-back · 30 seconds after his call',go:'v-auto',w:'1h ago'},
+ {ic:'i-doc',c:'bg-blue',t:'Aisha Khan filled your trial form',m:'From the Facebook ad · added as a new lead',go:'v-contacts',w:'6h ago'},
+ {ic:'i-cal',c:'bg-vio',t:'Sofia Lim booked a consultation',m:'Picked her own slot on your booking page',go:'v-cal',w:'Today'},
+ {ic:'i-star',c:'bg-amb',t:'New 5★ review from Priya Sharma',m:'"Coaches actually remember your goals"',go:'v-rev',w:'2d ago'},
+ {ic:'i-chart',c:'bg-sky',t:'$960 collected from Priya Sharma',m:'Annual plan paid online · receipt sent',go:'v-rep',w:'2d ago'}];
+function renderActivity(){$('#actList').innerHTML=ACTS.map(a=>'<button class="act-item" data-go="'+a.go+'"><span class="aic '+a.c+'"><svg class="ic"><use href="#'+a.ic+'"/></svg></span><span style="flex:1;min-width:0"><span class="at">'+a.t+'</span><br><span class="am">'+a.m+' · '+a.w+'</span></span><svg class="ic chev"><use href="#i-right"/></svg></button>').join('')}
+function renderToday(){
+  const list=APPTS.filter(a=>ymd(a.dt)===ymd(TODAY)).sort((a,b)=>MIN(a.t)-MIN(b.t));
+  $('#todayList').innerHTML=list.length?list.map(a=>{const c=cById(a.cid),s=NTYPE[a.st];return '<button class="appt" data-appt="'+a.id+'" style="margin-bottom:8px"><span class="atime">'+a.t+'</span><span style="min-width:0"><b>'+esc(c.n)+'</b><small>'+a.type+'</small></span><span class="st '+s[1]+'">'+s[0]+'</span></button>'}).join(''):'<div class="tempty" style="padding:24px 8px">No bookings today.<button class="btn sm btn-p" data-qa="booking">Add one</button></div>';
+}
+function rr(ctx,x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function setupCanvas(cv){const dpr=Math.min(window.devicePixelRatio||1,2);const r=cv.getBoundingClientRect();if(r.width<10)return null;cv.width=r.width*dpr;cv.height=r.height*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);return{ctx,w:r.width,h:r.height}}
+function drawMini(){const cv=$('#miniChart');if(!cv)return;const s=setupCanvas(cv);if(!s)return;const{ctx,w,h}=s;
+  const d=[3,5,4,7,6,9,8,6,10,7,11,9,12,8];const mx=Math.max.apply(null,d)*1.2,bw=(w-20)/d.length;
+  d.forEach((v,i)=>{const bh=(v/mx)*(h-26),x=10+i*bw+bw*0.18,y=h-18-bh;
+    if(i===d.length-1){const g=ctx.createLinearGradient(0,y,0,h-18);g.addColorStop(0,'#3b6bff');g.addColorStop(1,'#7a3bff');ctx.fillStyle=g}
+    else ctx.fillStyle='rgba(59,107,255,'+(0.22+v/mx*0.5).toFixed(2)+')';
+    rr(ctx,x,y,bw*0.64,bh,5);ctx.fill()});
+  ctx.fillStyle='#8a92b2';ctx.font='10.5px Inter';ctx.textAlign='center';
+  ctx.fillText('2 weeks ago',46,h-3);ctx.fillText('today',w-26,h-3);}
+
+/* ================= conversations ================= */
+let chFilter='all',curChat=null;
+function syncUnread(){const u=CHATS.filter(c=>c.unread).length;const b=$('#navUnread');b.textContent=u;b.style.display=u?'inline-grid':'none'}
+function renderChats(){
+  const list=CHATS.filter(c=>chFilter==='all'||c.ch===chFilter);
+  $('#chatList').innerHTML=list.length?list.map(h=>{const c=cById(h.cid),last=h.msgs[h.msgs.length-1],ch=CHN[h.ch];
+    return '<button class="chat-item '+(h.unread?'unread ':'')+(curChat===h.id?'on':'')+'" data-chat="'+h.id+'">'
+     +'<span class="cav '+ccol(h.cid)+'">'+ini(c.n)+'<span class="chx '+ch[2]+'">'+ch[1]+'</span></span>'
+     +'<span class="cmain"><span class="crow"><span class="cname">'+esc(c.n)+'</span><span class="ctime">'+h.time+'</span></span>'
+     +'<span class="cprev">'+(last?esc((last.f==='m'?'You: ':'')+last.x):'New conversation — say hi!')+'</span></span>'
+     +(h.unread?'<span class="badge">1</span>':'')+'</button>'}).join('')
+   :'<div class="tempty" style="padding:30px 14px">No '+ (CHN[chFilter]?CHN[chFilter][0]:'') +' chats yet.</div>';
+  syncUnread();
+}
+function openChat(id){
+  const h=CHATS.find(x=>x.id===id);if(!h)return;curChat=id;h.unread=false;
+  const c=cById(h.cid),ch=CHN[h.ch];
+  $('#threadEmpty').style.display='none';$('#threadHead').style.display='flex';
+  $('#threadBody').style.display='flex';$('#composer').style.display='flex';
+  $('#thAv').className='cav '+ccol(h.cid);$('#thAv').textContent=ini(c.n);
+  $('#thName').textContent=c.n;$('#thSub').textContent=ch[0]+' · '+c.p;
+  $('#thContactBtn').onclick=()=>openContact(c.id);
+  renderThread();renderChats();
+  $('#chatWrap').classList.add('showthread');
+}
+function renderThread(){
+  const h=CHATS.find(x=>x.id===curChat);if(!h)return;
+  $('#threadBody').innerHTML=h.msgs.map(m=>'<div class="bubble '+(m.f==='m'?'me':'them')+'">'+esc(m.x)+'<small>'+m.tm+(m.f==='m'?' · Delivered':'')+'</small></div>').join('');
+  $('#threadBody').scrollTop=99999;
+}
+function sendMsg(){
+  const inp=$('#msgIn'),v=inp.value.trim();if(!v||!curChat)return;
+  const h=CHATS.find(x=>x.id===curChat);
+  h.msgs.push({f:'m',x:v,tm:nowStr()});h.time='now';inp.value='';renderThread();renderChats();
+  if(!h.replied){h.replied=true;
+    setTimeout(()=>{const tb=$('#threadBody');const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';tb.append(ty);tb.scrollTop=99999;
+      setTimeout(()=>{ty.remove();h.msgs.push({f:'t',x:'Sounds great, thank you! 🙌 (sample auto-reply — in your live account this is the real customer)',tm:nowStr()});if(curChat===h.id)renderThread();renderChats()},1400);
+    },700);
+  }
+}
+$('#sendBtn').onclick=sendMsg;
+$('#msgIn').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+$('#backChats').onclick=()=>{$('#chatWrap').classList.remove('showthread');curChat=null;renderChats()};
+$('#chTabs').addEventListener('click',e=>{const b=e.target.closest('.chtab');if(!b)return;chFilter=b.dataset.ch;$$('.chtab').forEach(x=>x.classList.toggle('on',x===b));renderChats()});
+$('#chatList').addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(b)openChat(b.dataset.chat)});
+function msgContact(cid){
+  let h=CHATS.find(x=>x.cid===cid);
+  if(!h){h={id:'h'+Date.now(),cid:cid,ch:'sms',time:'now',unread:false,replied:false,msgs:[]};CHATS.unshift(h)}
+  closeModal();setView('v-chats');openChat(h.id);
+}
+
+/* ================= contacts ================= */
+function renderContacts(q){
+  q=(q||'').toLowerCase();
+  const list=C.filter(c=>!q||(c.n+c.e+c.p+c.tag+c.src).toLowerCase().includes(q));
+  $('#ctList').innerHTML=list.map(c=>'<button class="trow" data-contact="'+c.id+'">'
+   +'<span class="cperson"><span class="cav '+ccol(c.id)+'">'+ini(c.n)+'</span><span style="min-width:0"><b>'+esc(c.n)+'</b><small>Last activity '+c.last+'</small></span></span>'
+   +'<span><span class="mlabel">Contact</span><span style="display:block;font-weight:500">'+esc(c.p)+'</span><small class="tmut">'+esc(c.e)+'</small></span>'
+   +'<span><span class="mlabel">Came from</span><span class="tmut">'+esc(c.src)+'</span></span>'
+   +'<span><span class="mlabel">Status</span><span class="tag '+(TAGC[c.tag]||'t-new')+'">'+c.tag+'</span></span>'
+   +'<svg class="ic chev"><use href="#i-right"/></svg></button>').join('')||'<div class="tempty" style="padding:30px">No one matches that search.</div>';
+  $('#ctCount').textContent=C.length+' people — every lead and member, with their full history in one place.';
+}
+$('#ctSearch').addEventListener('input',e=>renderContacts(e.target.value));
+$('#ctList').addEventListener('click',e=>{const b=e.target.closest('[data-contact]');if(b)openContact(b.dataset.contact)});
+function openContact(id){
+  const c=cById(id);if(!c)return;
+  openModal('<div style="display:flex;gap:13px;align-items:center;margin-bottom:6px"><span class="cav '+ccol(id)+'" style="width:52px;height:52px;font-size:17px">'+ini(c.n)+'</span><div><h3 style="padding:0;margin:0">'+esc(c.n)+'</h3><div class="msub" style="margin:2px 0 0">Came from '+esc(c.src)+' · <span class="tag '+(TAGC[c.tag]||'t-new')+'">'+c.tag+'</span></div></div></div>'
+   +'<div class="minfo"><svg class="ic sm"><use href="#i-phone"/></svg>'+esc(c.p)+'</div>'
+   +'<div class="minfo"><svg class="ic sm"><use href="#i-mail"/></svg>'+esc(c.e)+'</div>'
+   +'<div class="mrow"><button class="btn btn-p" data-msg="'+id+'"><svg class="ic sm"><use href="#i-chat"/></svg>Message</button><button class="btn" data-book="'+id+'"><svg class="ic sm"><use href="#i-cal"/></svg>Book session</button><button class="btn" data-todeal="'+id+'"><svg class="ic sm"><use href="#i-board"/></svg>Add to pipeline</button></div>'
+   +'<h3 style="font-size:14px;margin:18px 0 8px;padding:0">Notes</h3>'
+   +'<div id="noteList">'+(c.notes.length?c.notes.map(n=>'<div class="rreply" style="margin-bottom:7px">'+esc(n)+'</div>').join(''):'<div class="sub" style="margin-bottom:7px">No notes yet — anything you type here, your whole team can see.</div>')+'</div>'
+   +'<div style="display:flex;gap:8px;margin-top:8px"><input id="noteIn" placeholder="Add a note..." style="flex:1;border:1px solid var(--line);border-radius:11px;padding:10px 12px"><button class="btn btn-p" data-addnote="'+id+'">Save</button></div>');
+}
+$('#modal').addEventListener('click',e=>{
+  const ms=e.target.closest('[data-msg]');if(ms){msgContact(ms.dataset.msg);return}
+  const bk=e.target.closest('[data-book]');if(bk){closeModal();bookingModal(bk.dataset.book);return}
+  const td=e.target.closest('[data-todeal]');
+  if(td){const c=cById(td.dataset.todeal);DEALS.push({id:'d'+Date.now(),cid:c.id,v:540,note:'6-month plan',st:'new'});renderPipe();toast(c.n.split(' ')[0]+' added to your pipeline → New leads');return}
+  const an=e.target.closest('[data-addnote]');
+  if(an){const v=$('#noteIn').value.trim();if(!v)return;cById(an.dataset.addnote).notes.push(v);openContact(an.dataset.addnote);toast('Note saved — your whole team can see it')}
+});
+$('#addContactBtn').onclick=()=>addContactModal();
+function addContactModal(){
+  openModal('<h3>Add a contact</h3><p class="msub">In your live account, most contacts add themselves — through forms, ads, calls and chats.</p>'
+   +'<div class="field"><label>Full name</label><input id="ncN" placeholder="e.g. Riya Bose"></div>'
+   +'<div class="field"><label>Phone</label><input id="ncP" inputmode="tel" placeholder="+1 (555) 000-0000"></div>'
+   +'<div class="field"><label>Email</label><input id="ncE" inputmode="email" placeholder="name@email.com"></div>'
+   +'<button class="btn btn-p full" data-savecontact><svg class="ic sm"><use href="#i-check"/></svg>Save contact</button>');
+  setTimeout(()=>$('#ncN').focus(),250);
+}
+$('#modal').addEventListener('click',e=>{
+  if(!e.target.closest('[data-savecontact]'))return;
+  const n=$('#ncN').value.trim();if(!n){toast('Give them a name first 🙂');return}
+  C.push({id:'c'+Date.now(),n:n,p:$('#ncP').value.trim()||'—',e:$('#ncE').value.trim()||'—',src:'Added by you',tag:'New lead',last:'Just now',notes:[]});
+  closeModal();setView('v-contacts');renderContacts();toast(n.split(' ')[0]+' added to your contacts ✓');
+});
+
+/* ================= pipeline ================= */
+function updateKpis(){
+  const open=DEALS.filter(d=>d.st!=='won').reduce((s,d)=>s+d.v,0);
+  const won=DEALS.filter(d=>d.st==='won').reduce((s,d)=>s+d.v,0);
+  $('#kpiPipe').textContent=money(open);
+  $('#pipeTotal').textContent='Open '+money(open)+' · Won this month '+money(won);
+}
+function renderPipe(){
+  $('#board').innerHTML=STAGES.map(s=>{
+    const ds=DEALS.filter(d=>d.st===s.k);
+    const tot=ds.reduce((a,d)=>a+d.v,0);
+    return '<div class="stage"><div class="shead"><div class="sn"><span class="sdot" style="background:'+s.c+'"></span>'+s.n+'</div><div class="sm2 num">'+ds.length+' '+(ds.length===1?'deal':'deals')+' · '+money(tot)+'</div></div>'
+     +'<div class="sbody">'+ds.map(d=>{const c=cById(d.cid);return '<button class="deal" data-deal="'+d.id+'"><b>'+esc(c.n)+'</b><span class="dm">'+esc(d.note)+'</span><span class="dv"><span class="dollar num">'+money(d.v)+'</span><span class="tag '+(TAGC[c.tag]||'t-new')+'">'+c.tag+'</span></span></button>'}).join('')
+     +'<button class="addd" data-adddeal="'+s.k+'"><svg class="ic sm"><use href="#i-plus"/></svg>Add a deal</button></div></div>';
+  }).join('');
+  updateKpis();
+}
+$('#board').addEventListener('click',e=>{
+  const d=e.target.closest('[data-deal]');if(d){dealModal(d.dataset.deal);return}
+  const a=e.target.closest('[data-adddeal]');if(a)addDealModal(a.dataset.adddeal);
+});
+function dealModal(id){
+  const d=DEALS.find(x=>x.id===id);if(!d)return;const c=cById(d.cid);
+  const cur=STAGES.find(s=>s.k===d.st);
+  openModal('<h3>'+esc(c.n)+'</h3><p class="msub">'+esc(d.note)+' · worth <b class="num" style="color:#0c8a5b">'+money(d.v)+'</b></p>'
+   +'<div class="minfo"><svg class="ic sm"><use href="#i-board"/></svg>Right now in: <b style="margin-left:4px">'+cur.n+'</b></div>'
+   +'<div class="minfo"><svg class="ic sm"><use href="#i-phone"/></svg>'+esc(c.p)+'</div>'
+   +'<h3 style="font-size:14px;margin:16px 0 4px;padding:0">Move this deal</h3><p class="msub" style="margin-bottom:4px">In the live account you just drag the card. Here, tap a stage:</p>'
+   +'<div class="stagepick">'+STAGES.map(s=>'<button class="btn '+(s.k===d.st?'':'')+'" data-move="'+id+':'+s.k+'" '+(s.k===d.st?'style="opacity:.45;pointer-events:none"':'')+'>'+s.n+'</button>').join('')+'</div>'
+   +'<div class="mrow"><button class="btn" data-msg="'+c.id+'"><svg class="ic sm"><use href="#i-chat"/></svg>Message '+esc(c.n.split(' ')[0])+'</button></div>');
+}
+$('#modal').addEventListener('click',e=>{
+  const mv=e.target.closest('[data-move]');if(!mv)return;
+  const parts=mv.dataset.move.split(':'),d=DEALS.find(x=>x.id===parts[0]);
+  d.st=parts[1];renderPipe();closeModal();
+  toast(parts[1]==='won'?'🎉 '+cById(d.cid).n.split(' ')[0]+' marked as won — '+money(d.v):'Moved to "'+STAGES.find(s=>s.k===parts[1]).n+'"');
+});
+function addDealModal(stage){
+  openModal('<h3>Add a deal</h3><p class="msub">Goes into "'+STAGES.find(s=>s.k===stage).n+'".</p>'
+   +'<div class="field"><label>Who is it?</label><select id="ndC">'+C.map(c=>'<option value="'+c.id+'">'+esc(c.n)+'</option>').join('')+'</select></div>'
+   +'<div class="field"><label>What are they buying?</label><select id="ndN"><option>6-month plan</option><option>Annual plan</option><option>Intro month</option><option>PT pack · 12 sessions</option><option>6-week challenge</option></select></div>'
+   +'<div class="field"><label>Worth ($)</label><input id="ndV" inputmode="numeric" value="540"></div>'
+   +'<button class="btn btn-p full" data-saved="'+stage+'"><svg class="ic sm"><use href="#i-check"/></svg>Add to pipeline</button>');
+}
+$('#modal').addEventListener('click',e=>{
+  const sv=e.target.closest('[data-saved]');if(!sv)return;
+  const v=parseInt($('#ndV').value.replace(/[^0-9]/g,''),10)||0;
+  DEALS.push({id:'d'+Date.now(),cid:$('#ndC').value,v:v,note:$('#ndN').value,st:sv.dataset.saved});
+  closeModal();renderPipe();toast('Deal added · '+money(v));
+});
+
+/* ================= calendar ================= */
+let calCur=new Date(TODAY.getFullYear(),TODAY.getMonth(),1), selDate=new Date(TODAY);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOWS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function renderCal(){
+  $('#calTitle').textContent=MONTHS[calCur.getMonth()]+' '+calCur.getFullYear();
+  const y=calCur.getFullYear(),m=calCur.getMonth();
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
+  let html=DOWS.map(d=>'<div class="dow">'+d+'</div>').join('');
+  for(let i=first-1;i>=0;i--)html+='<span class="cday dim">'+(prevDays-i)+'</span>';
+  for(let d=1;d<=days;d++){
+    const dt=new Date(y,m,d),k=ymd(dt);
+    const n=APPTS.filter(a=>ymd(a.dt)===k).length;
+    const cls='cday'+(k===ymd(TODAY)?' today':'')+(k===ymd(selDate)?' sel':'');
+    html+='<button class="'+cls+'" data-day="'+k+'"><span>'+d+'</span><span class="cdots">'+'<i></i>'.repeat(Math.min(n,3))+'</span></button>';
+  }
+  $('#calGrid').innerHTML=html;
+}
+function dayLabel(d){
+  const diff=Math.round((d-TODAY)/86400000);
+  if(diff===0)return 'Today';if(diff===1)return 'Tomorrow';if(diff===-1)return 'Yesterday';
+  return DOWS[d.getDay()]+', '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate();
+}
+function renderDay(){
+  $('#dayTitle').textContent=dayLabel(selDate);
+  const list=APPTS.filter(a=>ymd(a.dt)===ymd(selDate)).sort((a,b)=>MIN(a.t)-MIN(b.t));
+  $('#dayList').innerHTML=list.length?list.map(a=>{const c=cById(a.cid),s=NTYPE[a.st];
+    return '<button class="appt" data-appt="'+a.id+'"><span class="atime">'+a.t+'</span><span style="min-width:0"><b>'+esc(c.n)+'</b><small>'+a.type+'</small></span><span class="st '+s[1]+'">'+s[0]+'</span></button>'}).join('')
+   :'<div class="tempty" style="padding:26px 8px">Nothing booked this day.<button class="btn sm btn-p" data-qa="booking">Add a booking</button></div>';
+}
+$('#calGrid').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;
+  const parts=b.dataset.day.split('-');selDate=new Date(+parts[0],+parts[1]-1,+parts[2]);renderCal();renderDay()});
+$('#calPrev').onclick=()=>{calCur.setMonth(calCur.getMonth()-1);renderCal()};
+$('#calNext').onclick=()=>{calCur.setMonth(calCur.getMonth()+1);renderCal()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-appt]');if(b)apptModal(b.dataset.appt)});
+function apptModal(id){
+  const a=APPTS.find(x=>x.id===id);if(!a)return;const c=cById(a.cid),s=NTYPE[a.st];
+  openModal('<h3>'+a.type+'</h3><p class="msub">'+dayLabel(a.dt)+' at '+a.t+' · <span class="st '+s[1]+'">'+s[0]+'</span></p>'
+   +'<div class="minfo"><span class="cav '+ccol(c.id)+'" style="width:34px;height:34px;font-size:12px">'+ini(c.n)+'</span>'+esc(c.n)+' · '+esc(c.p)+'</div>'
+   +'<div class="minfo"><svg class="ic sm"><use href="#i-bolt"/></svg>Reminders go out automatically: email 24h before, text 2h before.</div>'
+   +'<div class="mrow">'
+   +(a.st!=='conf'?'<button class="btn btn-p" data-ast="'+id+':conf">Confirm it</button>':'')
+   +(a.st!=='done'?'<button class="btn" data-ast="'+id+':done"><svg class="ic sm"><use href="#i-check"/></svg>Mark as done</button>':'')
+   +'<button class="btn btn-d" data-adel="'+id+'">Cancel booking</button></div>');
+}
+$('#modal').addEventListener('click',e=>{
+  const st=e.target.closest('[data-ast]');
+  if(st){const p=st.dataset.ast.split(':'),a=APPTS.find(x=>x.id===p[0]);a.st=p[1];
+    closeModal();renderCal();renderDay();renderToday();
+    toast(p[1]==='done'?'Done ✓ A review request will text '+cById(a.cid).n.split(' ')[0]+' in 2 hours':'Booking confirmed — '+cById(a.cid).n.split(' ')[0]+' got a text');return}
+  const dl=e.target.closest('[data-adel]');
+  if(dl){APPTS=APPTS.filter(x=>x.id!==dl.dataset.adel);closeModal();renderCal();renderDay();renderToday();toast('Booking cancelled · the slot is free again')}
+});
+$('#newBookingBtn').onclick=()=>bookingModal();
+function bookingModal(prefCid){
+  const dv=ymd(selDate).split('-'),dval=dv[0]+'-'+String(dv[1]).padStart(2,'0')+'-'+String(dv[2]).padStart(2,'0');
+  openModal('<h3>New booking</h3><p class="msub">In your live account, customers book themselves from your website — this is the manual way.</p>'
+   +'<div class="field"><label>Who is coming?</label><select id="nbC">'+C.map(c=>'<option value="'+c.id+'" '+(c.id===prefCid?'selected':'')+'>'+esc(c.n)+'</option>').join('')+'</select></div>'
+   +'<div class="field"><label>What for?</label><select id="nbT"><option>Trial session</option><option>Consultation</option><option>Personal training</option><option>HIIT class</option></select></div>'
+   +'<div class="grid g2" style="gap:10px"><div class="field"><label>Date</label><input id="nbD" type="date" value="'+dval+'"></div>'
+   +'<div class="field"><label>Time</label><select id="nbH"><option>9:00 AM</option><option>10:00 AM</option><option>11:30 AM</option><option>2:00 PM</option><option selected>4:00 PM</option><option>6:00 PM</option></select></div></div>'
+   +'<button class="btn btn-p full" data-saveb><svg class="ic sm"><use href="#i-check"/></svg>Book it</button>');
+}
+$('#modal').addEventListener('click',e=>{
+  if(!e.target.closest('[data-saveb]'))return;
+  const dp=$('#nbD').value.split('-');if(dp.length<3){toast('Pick a date first');return}
+  const dt=new Date(+dp[0],+dp[1]-1,+dp[2]);
+  APPTS.push({id:'p'+Date.now(),cid:$('#nbC').value,type:$('#nbT').value,t:$('#nbH').value,st:'pend',dt:dt});
+  selDate=dt;calCur=new Date(dt.getFullYear(),dt.getMonth(),1);
+  closeModal();setView('v-cal');renderToday();
+  toast('Booked ✓ Confirmation text sent to '+cById($('#nbC').value).n.split(' ')[0]);
+});
+
+/* ================= automations ================= */
+const AUTOS=[
+ {id:'a1',n:'Instant lead follow-up',d:'Replies to every new lead within seconds, even at 2 AM',on:true,runs:412,nodes:[
+  {k:'When this happens',b:'Someone fills your "Free trial" form',s:'On your website or straight from the Facebook ad',ic:'i-bolt',c:'bg-amb'},
+  {k:'Do this',b:'Send a text right away',s:'"Hi {first name}! Thanks for reaching out to Sunrise Fitness — want to grab a free trial slot this week?"',ic:'i-chat',c:'bg-blue'},
+  {k:'Then wait',b:'Wait 5 minutes',s:'Gives them a moment to reply first',ic:'i-clock',c:'bg-sky'},
+  {k:'Do this',b:'Send a welcome email',s:'What to expect, the class timetable and a trainer intro',ic:'i-mail',c:'bg-vio'},
+  {k:'Finally',b:'Tell your team',s:'A task is created so a human follows up the same day',ic:'i-users',c:'bg-grn'}]},
+ {id:'a2',n:'Missed call? Instant text-back',d:'Turns missed calls into conversations instead of lost leads',on:true,runs:96,nodes:[
+  {k:'When this happens',b:'A call to your number goes unanswered',s:'Busy coaching? No problem',ic:'i-phone',c:'bg-red'},
+  {k:'Do this',b:'Text them within 30 seconds',s:'"Sorry we missed your call! This is Sunrise Fitness — how can we help? 💪"',ic:'i-chat',c:'bg-blue'},
+  {k:'Finally',b:'Save them as a lead',s:'Their number lands in Contacts and the pipeline automatically',ic:'i-users',c:'bg-grn'}]},
+ {id:'a3',n:'Appointment reminders',d:'Cuts no-shows — people actually turn up',on:true,runs:289,nodes:[
+  {k:'When this happens',b:'A booking is on the calendar',s:'Made by you or by the customer online',ic:'i-cal',c:'bg-vio'},
+  {k:'Do this',b:'Email a reminder 24 hours before',s:'With the time, the address and a map link',ic:'i-mail',c:'bg-blue'},
+  {k:'Do this',b:'Text a reminder 2 hours before',s:'"See you at 5! Reply R to reschedule."',ic:'i-chat',c:'bg-sky'},
+  {k:'If they cancel',b:'Free the slot and offer new times',s:'No back-and-forth needed',ic:'i-clock',c:'bg-amb'}]},
+ {id:'a4',n:'Ask for a Google review',d:'Happy customers quietly grow your 4.8★ rating',on:true,runs:178,nodes:[
+  {k:'When this happens',b:'A session is marked as done',s:'Right from the calendar',ic:'i-check',c:'bg-grn'},
+  {k:'Then wait',b:'Wait 2 hours',s:'While the good mood is still fresh',ic:'i-clock',c:'bg-sky'},
+  {k:'Do this',b:'Text a review link',s:'"Loved having you today! Mind leaving us a quick Google review? ⭐"',ic:'i-star',c:'bg-amb'},
+  {k:'Finally',b:'Thank them when it lands',s:'4–5★ gets an instant thank-you; anything lower alerts you privately first',ic:'i-chat',c:'bg-blue'}]},
+ {id:'a5',n:'Win back old members',d:'A friendly nudge for people who drifted away',on:false,runs:0,nodes:[
+  {k:'When this happens',b:'No visit for 60 days',s:'Spotted automatically — like Oliver Grant right now',ic:'i-clock',c:'bg-red'},
+  {k:'Do this',b:'Send a "we miss you" text',s:'With a comeback offer attached',ic:'i-chat',c:'bg-blue'},
+  {k:'Then wait',b:'Wait 4 days',s:'No reply? One gentle follow-up email',ic:'i-mail',c:'bg-vio'},
+  {k:'Finally',b:'Flag warm replies for you',s:'You only talk to people who answered',ic:'i-users',c:'bg-grn'}]}
+];
+let curAuto=null;
+function renderAutos(){
+  $('#autoList').innerHTML=AUTOS.map(a=>'<div class="auto-item"><button class="ainfo" data-flow="'+a.id+'"><b>'+a.n+'</b><div class="ad">'+a.d+'</div><span class="as '+(a.on?'live':'paused')+'">'+(a.on?'<i class="pulse"></i> Running · '+a.runs+' people have gone through this':'Paused — tap the switch to turn it on')+'</span></button><label class="toggle"><input type="checkbox" data-tg="'+a.id+'" '+(a.on?'checked':'')+'><i></i></label><svg class="ic chev" style="cursor:pointer" data-flow="'+a.id+'"><use href="#i-right"/></svg></div>').join('');
+}
+$('#autoList').addEventListener('click',e=>{const f=e.target.closest('[data-flow]');if(f)openFlow(f.dataset.flow)});
+$('#autoList').addEventListener('change',e=>{
+  const t=e.target.closest('[data-tg]');if(!t)return;
+  const a=AUTOS.find(x=>x.id===t.dataset.tg);a.on=t.checked;renderAutos();
+  toast('"'+a.n+'" turned '+(a.on?'on — it starts working immediately':'off'));
+});
+function showAutoList(){$('#autoDetail').style.display='none';$('#autoMain').style.display='block';curAuto=null}
+function openFlow(id){
+  const a=AUTOS.find(x=>x.id===id);if(!a)return;curAuto=id;
+  $('#autoMain').style.display='none';$('#autoDetail').style.display='block';
+  $('#flowName').textContent=a.n;
+  $('#flowSub').textContent=a.on?a.runs+' people have gone through this':'Currently paused';
+  $('#flowToggle').checked=a.on;
+  $('#flowNodes').innerHTML=a.nodes.map((n,i)=>'<button class="node" data-node="'+i+'"><span class="nic '+n.c+'"><svg class="ic"><use href="#'+n.ic+'"/></svg></span><span style="min-width:0"><span class="nk">'+n.k+'</span><b>'+n.b+'</b><small>'+esc(n.s)+'</small></span></button>'+(i<a.nodes.length-1?'<div class="conn"></div>':'')).join('');
+  $('#content').scrollTop=0;
+}
+$('#flowBack').onclick=showAutoList;
+$('#flowToggle').onchange=e=>{const a=AUTOS.find(x=>x.id===curAuto);a.on=e.target.checked;
+  $('#flowSub').textContent=a.on?a.runs+' people have gone through this':'Currently paused';
+  renderAutos();toast('"'+a.n+'" turned '+(a.on?'on':'off'))};
+$('#flowNodes').addEventListener('click',e=>{
+  const n=e.target.closest('[data-node]');if(!n)return;
+  const a=AUTOS.find(x=>x.id===curAuto),nd=a.nodes[+n.dataset.node];
+  openModal('<h3>'+nd.b+'</h3><p class="msub">'+nd.k+'</p><div class="rreply" style="margin-bottom:12px">'+esc(nd.s)+'</div><p class="msub">In your live account, you can change the exact wording, the timing and who it goes to — or just tell us and we tweak it for you.</p><button class="btn btn-p full" data-mclose>Got it</button>');
+});
+$('#flowTest').onclick=()=>{
+  const a=AUTOS.find(x=>x.id===curAuto);if(!a)return;
+  const nodes=$$('#flowNodes .node');let i=0;$('#flowTest').disabled=true;
+  const step=()=>{nodes.forEach(n=>n.classList.remove('run'));
+    if(i<nodes.length){nodes[i].classList.add('run');i++;setTimeout(step,650)}
+    else{$('#flowTest').disabled=false;toast('✅ Test finished — in a live account the test message goes to your own phone')}};
+  step();
+};
+$('#newAutoBtn').onclick=()=>{
+  openModal('<h3>New automation</h3><p class="msub">In the full build, you describe what you want in plain English and it gets set up for you. For example:</p>'
+   +'<div class="rreply" style="margin-bottom:8px">"When someone has not visited in 30 days, text them a comeback offer."</div>'
+   +'<div class="rreply" style="margin-bottom:8px">"When a deal is marked Won, send a welcome pack and an invoice."</div>'
+   +'<div class="rreply" style="margin-bottom:12px">"Every Monday at 9 AM, send me a summary of last week\u2019s leads."</div>'
+   +'<button class="btn btn-p full" data-mclose>Nice — got it</button>');
+};
+
+/* ================= email marketing ================= */
+let CAMPS=[
+ {id:'m1',n:'June offer · 20% off annual plans',st:'Sent',date:'Sent Jun 3',sent:1240,open:58,click:12,c:'bg-vio',subj:'20% off annual memberships — this week only',hero:'Summer-ready starts now ☀️',body:'Lock in 20% off any annual plan before Sunday. Includes 2 free PT sessions and a guest pass for a friend.'},
+ {id:'m2',n:'Refer a friend = free month',st:'Sent',date:'Sent May 21',sent:1188,open:51,click:9,c:'bg-grn',subj:'Bring a friend, get a month on us',hero:'Good things are better shared 🤝',body:'For every friend who joins, you both get a free month added to your plan. No limit.'},
+ {id:'m3',n:'Monthly newsletter · June',st:'Sent',date:'Sent Jun 1',sent:1265,open:44,click:6,c:'bg-blue',subj:'New classes, new coach, new playlist',hero:'What\u2019s new at the studio',body:'Sunrise yoga moves to 6:30 AM, coach Dani joins the PT team, and the summer challenge opens for early signup.'},
+ {id:'m4',n:'6-week challenge launch',st:'Draft',date:'Draft · not sent yet',sent:0,open:0,click:0,c:'bg-amb',subj:'The 6-week challenge is back',hero:'6 weeks. Real results. 🏆',body:'Limited to 40 spots. Coaching, meal guide and weekly check-ins included.'}];
+function renderCamps(){
+  $('#campList').innerHTML=CAMPS.map(m=>'<button class="camp" data-camp="'+m.id+'"><span class="cmic '+m.c+'"><svg class="ic"><use href="#i-mail"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>'+m.n+'</b><div class="cm">'+m.date+(m.st==='Draft'?' · <span class="tag t-trial">Draft</span>':'')+'</div></span>'
+   +(m.st==='Sent'?'<span class="cstats"><span class="cstat"><b class="num">'+m.sent.toLocaleString()+'</b><span>sent</span></span><span class="cstat"><b class="num">'+m.open+'%</b><span>opened</span></span><span class="cstat"><b class="num">'+m.click+'%</b><span>clicked</span></span></span>':'<span class="cstats"><span class="cstat"><b>—</b><span>ready to send</span></span></span>')
+   +'</button>').join('');
+}
+$('#campList').addEventListener('click',e=>{const b=e.target.closest('[data-camp]');if(b)campModal(b.dataset.camp)});
+function campModal(id){
+  const m=CAMPS.find(x=>x.id===id);if(!m)return;
+  openModal('<h3>'+m.n+'</h3><p class="msub">'+m.date+(m.st==='Sent'?' · '+m.sent.toLocaleString()+' sent · '+m.open+'% opened · '+m.click+'% clicked':'')+'</p>'
+   +'<div class="emailprev"><div class="ephead">From: '+esc(biz.name)+' &lt;hello@sunrisefitness.com&gt;<br>Subject: <b>'+esc(m.subj)+'</b></div>'
+   +'<div class="epbody"><div class="ehero">'+m.hero+'</div><p>'+esc(m.body)+'</p><span class="epbtn">'+(m.st==='Draft'?'Save my spot':'Claim the offer')+'</span></div></div>'
+   +'<div class="mrow"><button class="btn btn-p" data-testmail>Send me a test email</button><button class="btn" data-dup="'+id+'">Duplicate as draft</button></div>'
+   +'<p class="msub" style="margin-top:12px">Opens and clicks are tracked per person — you can see exactly who clicked and follow up with just them.</p>');
+}
+$('#modal').addEventListener('click',e=>{
+  if(e.target.closest('[data-testmail]')){toast('Test email sent to you 📧 (sample)');return}
+  const dp=e.target.closest('[data-dup]');if(!dp)return;
+  const m=CAMPS.find(x=>x.id===dp.dataset.dup);
+  CAMPS.unshift(Object.assign({},m,{id:'m'+Date.now(),n:m.n+' (copy)',st:'Draft',date:'Draft · not sent yet',sent:0,open:0,click:0}));
+  closeModal();renderCamps();toast('Draft created — edit and send when ready');
+});
+$('#newCampBtn').onclick=()=>{
+  openModal('<h3>New campaign</h3><p class="msub">Name it — design and audience come next in the live account.</p>'
+   +'<div class="field"><label>Campaign name</label><input id="ncampN" placeholder="e.g. Monsoon comeback offer"></div>'
+   +'<button class="btn btn-p full" data-newcamp><svg class="ic sm"><use href="#i-check"/></svg>Create draft</button>');
+  setTimeout(()=>$('#ncampN').focus(),250);
+};
+$('#modal').addEventListener('click',e=>{
+  if(!e.target.closest('[data-newcamp]'))return;
+  const n=$('#ncampN').value.trim();if(!n){toast('Give it a name first 🙂');return}
+  CAMPS.unshift({id:'m'+Date.now(),n:n,st:'Draft',date:'Draft · not sent yet',sent:0,open:0,click:0,c:'bg-sky',subj:n,hero:n,body:'Your message goes here. We will help you write it.'});
+  closeModal();renderCamps();toast('Draft created ✓');
+});
+
+/* ================= funnels ================= */
+const FUNS=[
+ {n:'Free trial funnel',d:'Facebook ad → booked trial session',steps:[
+  {n:'Landing page',s:'"Claim your free trial week"',v:1204},
+  {n:'Form filled',s:'Name + phone — takes 10 seconds',v:388},
+  {n:'Booking page',s:'They pick their own time slot',v:171},
+  {n:'Trial booked ✅',s:'Confirmation + reminders go out automatically',v:122}]},
+ {n:'6-week challenge',d:'Instagram → paid challenge signup',steps:[
+  {n:'Challenge page',s:'Before/after stories and what\u2019s included',v:860},
+  {n:'Application form',s:'Quick quiz to qualify serious people',v:236},
+  {n:'Payment page',s:'Card or UPI — secure checkout',v:118},
+  {n:'Joined 🏆',s:'Welcome sequence kicks off instantly',v:74}]}];
+function renderFuns(){
+  $('#funList').innerHTML=FUNS.map((f,fi)=>{
+    const conv=Math.round(f.steps[f.steps.length-1].v/f.steps[0].v*100);
+    return '<div class="card"><div class="chead"><div><h3>'+f.n+'</h3><div class="sub">'+f.d+'</div></div><span class="pill">'+conv+'% make it through</span></div>'
+     +f.steps.map((s,si)=>{const pct=Math.round(s.v/f.steps[0].v*100);const prev=si?Math.round(s.v/f.steps[si-1].v*100):100;
+       return '<button class="fstep" data-fun="'+fi+':'+si+'"><span class="fnum">'+(si+1)+'</span><span class="fmain"><b>'+s.n+'</b><span class="fbar"><i style="width:'+pct+'%"></i></span></span><span class="fnums"><b class="num">'+s.v.toLocaleString()+'</b><span>'+(si?prev+'% of prev':'visits')+'</span></span></button>'}).join('')
+     +'</div>'}).join('');
+}
+$('#funList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-fun]');if(!b)return;
+  const p=b.dataset.fun.split(':'),f=FUNS[+p[0]],s=f.steps[+p[1]],si=+p[1];
+  const prev=si?Math.round(s.v/f.steps[si-1].v*100):null;
+  openModal('<h3>'+s.n+'</h3><p class="msub">Step '+(si+1)+' of "'+f.n+'" · <b class="num">'+s.v.toLocaleString()+'</b> people reached it'+(prev!==null?' ('+prev+'% of the step before)':'')+'</p>'
+   +'<div class="pagemock"><div class="pm-bar"><i></i><i></i><i></i></div><div class="pm-hero"><b>'+esc(biz.name)+'</b><span>'+s.n+' · '+esc(s.s)+'</span></div><div class="pm-body"><div class="pm-in"></div><div class="pm-in"></div><div class="pm-btn">'+(si===0?'Claim my free trial':si===f.steps.length-1?'You\u2019re in! 🎉':'Continue')+'</div></div></div>'
+   +'<p class="msub" style="margin-top:12px">This page lives inside the same account — edit the words, photos and colours yourself, no web developer needed.</p>');
+});
+
+/* ================= reviews ================= */
+let REVS=[
+ {n:'Priya Sharma',s:5,t:'2 days ago',x:'Joined for the 6-week challenge and stayed for the people. Coaches actually remember your goals.',reply:'Thank you Priya! See you at Saturday bootcamp 💪'},
+ {n:'Daniel Carter',s:5,t:'1 week ago',x:'Got a text back 30 seconds after they missed my call. Booked the same day. That alone says a lot.',reply:null},
+ {n:'Oliver Grant',s:4,t:'2 weeks ago',x:'Great trainers and clean equipment. Wish the 6 PM slots were less packed.',reply:null},
+ {n:'Meera Nair',s:5,t:'3 weeks ago',x:'The reminder texts mean I never miss a session. Down 6 kg and counting!',reply:'Amazing progress Meera — proud of you! 🎉'}];
+function renderRevs(){
+  $('#revList').innerHTML=REVS.map((r,i)=>'<div class="review"><div class="rtop"><span class="cav '+COLS[i%COLS.length]+'" style="width:36px;height:36px;font-size:12px">'+ini(r.n)+'</span><div><b style="font-size:13.5px">'+r.n+'</b><div class="stars">'+'★'.repeat(r.s)+'<span style="color:#dfe3f1">'+'★'.repeat(5-r.s)+'</span> <span style="color:var(--muted);font-size:11px;letter-spacing:0">· '+r.t+'</span></div></div></div>'
+   +'<div class="rtxt">'+esc(r.x)+'</div>'
+   +(r.reply?'<div class="rreply"><b>You replied:</b> '+esc(r.reply)+'</div>':'<div id="rf'+i+'" style="margin-top:9px"><button class="btn sm" data-rep="'+i+'"><svg class="ic sm"><use href="#i-chat"/></svg>Reply publicly</button></div>')+'</div>').join('');
+}
+$('#revList').addEventListener('click',e=>{
+  const rb=e.target.closest('[data-rep]');
+  if(rb){const i=rb.dataset.rep;$('#rf'+i).innerHTML='<div style="display:flex;gap:8px"><input id="rin'+i+'" placeholder="Write a friendly public reply..." style="flex:1;border:1px solid var(--line);border-radius:11px;padding:10px 12px"><button class="btn btn-p sm" data-post="'+i+'" style="min-height:46px">Post</button></div>';$('#rin'+i).focus();return}
+  const pb=e.target.closest('[data-post]');
+  if(pb){const i=+pb.dataset.post,v=$('#rin'+i).value.trim();if(!v)return;REVS[i].reply=v;renderRevs();toast('Reply posted to Google (sample)')}
+});
+$('#askReviewBtn').onclick=()=>{
+  openModal('<h3>Ask for a review</h3><p class="msub">A friendly text with your Google review link. Usually this happens automatically after a visit — this is the manual nudge.</p>'
+   +'<div class="field"><label>Who had a great experience?</label><select id="rvC">'+C.map(c=>'<option value="'+c.id+'">'+esc(c.n)+'</option>').join('')+'</select></div>'
+   +'<div class="rreply" style="margin-bottom:12px">"Loved having you at '+esc(biz.name)+'! Mind leaving us a quick Google review? ⭐ [your link]"</div>'
+   +'<button class="btn btn-p full" data-askrev><svg class="ic sm"><use href="#i-send"/></svg>Send the text</button>');
+};
+$('#modal').addEventListener('click',e=>{
+  if(!e.target.closest('[data-askrev]'))return;
+  const c=cById($('#rvC').value);
+  $('#revSent').textContent=+$('#revSent').textContent+1;
+  closeModal();toast('Review invite texted to '+c.n.split(' ')[0]+' 📲 (sample)');
+});
+
+/* ================= reports ================= */
+const REP={
+ '7':{kpis:[['24','New leads'],['14','Bookings made'],['86%','Showed up'],['$1,980','Collected']],line:[2,4,3,5,4,6,5],ll:['Fri','Sat','Sun','Mon','Tue','Wed','Thu'],bars:[260,410,180,520,340,270,0],bl:['F','S','S','M','T','W','T'],sub:'Day by day, last 7 days'},
+ '30':{kpis:[['86','New leads'],['54','Bookings made'],['82%','Showed up'],['$7,640','Collected']],line:[14,19,26,27],ll:['Week 1','Week 2','Week 3','Week 4'],bars:[1620,1980,1740,2300],bl:['W1','W2','W3','W4'],sub:'Week by week, last 30 days'},
+ '90':{kpis:[['231','New leads'],['142','Bookings made'],['80%','Showed up'],['$21,300','Collected']],line:[61,84,86],ll:['April','May','June'],bars:[6400,7260,7640],bl:['Apr','May','Jun'],sub:'Month by month, last 90 days'}};
+const DONUT=[['Facebook ads',34,'#3b6bff'],['Google search',26,'#7a3bff'],['Instagram',18,'#19a7d8'],['Referrals',14,'#14b87a'],['Walk-ins',8,'#f5a524']];
+let repRange='30';
+$('#repPills').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;repRange=b.dataset.r;$$('#repPills .pillbtn').forEach(x=>x.classList.toggle('on',x===b));drawReports()});
+function drawReports(){
+  const R=REP[repRange];
+  $('#repKpis').innerHTML=R.kpis.map((k,i)=>'<div class="card kpi" style="cursor:default"><div class="kic '+COLS[i]+'"><svg class="ic"><use href="#'+['i-users','i-cal','i-check','i-chart'][i]+'"/></svg></div><div class="kv num">'+k[0]+'</div><div class="kl">'+k[1]+'</div></div>').join('');
+  $('#lineSub').textContent=R.sub;
+  drawLine($('#chLine'),R.ll,R.line);
+  drawBars($('#chBars'),R.bl,R.bars);
+  drawDonut($('#chDonut'));
+  $('#donutLegend').innerHTML=DONUT.map(d=>'<span><i style="background:'+d[2]+'"></i>'+d[0]+' · '+d[1]+'%</span>').join('');
+  $('#repNotes').innerHTML=[
+   ['i-bolt','bg-grn','Speed is winning you deals','Leads texted within 5 minutes book 3× more often','v-auto'],
+   ['i-star','bg-amb','Reviews bring walk-ins','Your 4.8★ rating shows up when people search "gym near me"','v-rev'],
+   ['i-funnel','bg-vio','Best ad money: free trial funnel','It turns 10% of clicks into booked trials','v-fun']
+  ].map(n=>'<button class="act-item" data-go="'+n[4]+'"><span class="aic '+n[1]+'"><svg class="ic"><use href="#'+n[0]+'"/></svg></span><span style="flex:1;min-width:0"><span class="at">'+n[2]+'</span><br><span class="am">'+n[3]+'</span></span><svg class="ic chev"><use href="#i-right"/></svg></button>').join('');
+}
+function axes(ctx,w,h,mx,pre){ctx.strokeStyle='#edf0f9';ctx.fillStyle='#9aa1bd';ctx.font='10.5px Inter';ctx.textAlign='left';
+  for(let i=0;i<=3;i++){const y=12+(h-40)*(i/3);ctx.beginPath();ctx.moveTo(34,y);ctx.lineTo(w-6,y);ctx.stroke();
+    ctx.fillText(pre+Math.round(mx*(1-i/3)).toLocaleString(),2,y+3)}}
+function drawLine(cv,labels,data){const s=setupCanvas(cv);if(!s)return;const{ctx,w,h}=s;
+  const mx=Math.max.apply(null,data)*1.2||1;axes(ctx,w,h,mx,'');
+  const px=i=>40+(w-54)*(data.length===1?0.5:i/(data.length-1)),py=v=>12+(h-40)*(1-v/mx);
+  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(59,107,255,.22)');g.addColorStop(1,'rgba(59,107,255,0)');
+  ctx.beginPath();data.forEach((v,i)=>i?ctx.lineTo(px(i),py(v)):ctx.moveTo(px(i),py(v)));
+  ctx.lineWidth=2.5;ctx.strokeStyle='#3b6bff';ctx.lineJoin='round';ctx.stroke();
+  ctx.lineTo(px(data.length-1),h-28);ctx.lineTo(px(0),h-28);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+  data.forEach((v,i)=>{ctx.beginPath();ctx.arc(px(i),py(v),3.5,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#3b6bff';ctx.lineWidth=2.5;ctx.stroke()});
+  ctx.fillStyle='#8a92b2';ctx.textAlign='center';labels.forEach((l,i)=>ctx.fillText(l,px(i),h-8))}
+function drawBars(cv,labels,data){const s=setupCanvas(cv);if(!s)return;const{ctx,w,h}=s;
+  const mx=Math.max.apply(null,data)*1.2||1;axes(ctx,w,h,mx,'$');
+  const n=data.length,bw=(w-60)/n;
+  data.forEach((v,i)=>{const bh=(v/mx)*(h-40),x=44+i*bw+bw*0.16,y=h-28-bh;
+    const g=ctx.createLinearGradient(0,y,0,h-28);g.addColorStop(0,'#7a3bff');g.addColorStop(1,'#3b6bff');
+    ctx.fillStyle=g;rr(ctx,x,y,bw*0.68,Math.max(bh,2),6);ctx.fill();
+    ctx.fillStyle='#8a92b2';ctx.font='10.5px Inter';ctx.textAlign='center';ctx.fillText(labels[i],x+bw*0.34,h-8)})}
+function drawDonut(cv){const s=setupCanvas(cv);if(!s)return;const{ctx,w,h}=s;
+  const cx=w/2,cy=h/2,r=Math.min(w,h)/2-16;let a=-Math.PI/2;
+  DONUT.forEach(d=>{const sw=d[1]/100*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,a,a+sw);ctx.strokeStyle=d[2];ctx.lineWidth=24;ctx.stroke();a+=sw+0.02});
+  ctx.fillStyle='#0d1230';ctx.font='700 22px Space Grotesk';ctx.textAlign='center';ctx.fillText(REP[repRange].kpis[0][0],cx,cy+2);
+  ctx.fillStyle='#8a92b2';ctx.font='11px Inter';ctx.fillText('leads / '+repRange+'d',cx,cy+18)}
+
+/* ================= settings ================= */
+const TEAM=[{n:'Rounak (you)',r:'Owner · sees everything'},{n:'Dani Fernandes',r:'Coach · calendar and chats'},{n:'Sam Whitlock',r:'Front desk · contacts and bookings'}];
+let INTG=[{n:'Google Calendar',d:'Bookings sync both ways',l:'G',c:'bg-blue',on:true},{n:'Stripe payments',d:'Take cards online, auto-receipts',l:'S',c:'bg-vio',on:true},{n:'Facebook & Instagram',d:'Ad leads and DMs flow in',l:'f',c:'bg-sky',on:true},{n:'WhatsApp',d:'Chat where your customers already are',l:'W',c:'bg-grn',on:true},{n:'Phone & SMS',d:'Your business number, calls and texts',l:'☎',c:'bg-amb',on:true},{n:'QuickBooks',d:'Send invoices to your accounts',l:'Q',c:'bg-red',on:false}];
+function renderTeam(){$('#teamList').innerHTML=TEAM.map((t,i)=>'<button class="team-row" data-team="'+i+'" style="width:100%;text-align:left"><span class="cav '+COLS[i]+'" style="width:36px;height:36px;font-size:12px">'+ini(t.n)+'</span><span style="flex:1;min-width:0"><b>'+t.n+'</b><small>'+t.r+'</small></span><svg class="ic chev"><use href="#i-right"/></svg></button>').join('')}
+$('#teamList').addEventListener('click',e=>{const b=e.target.closest('[data-team]');if(!b)return;const t=TEAM[+b.dataset.team];
+  openModal('<h3>'+t.n+'</h3><p class="msub">'+t.r+'</p><p class="msub">Each person gets their own login and only sees what their role allows — coaches can\u2019t touch your money settings, for example.</p><button class="btn btn-p full" data-mclose>Makes sense</button>')});
+$('#addTeam').onclick=()=>openModal('<h3>Invite a teammate</h3><div class="field"><label>Their email</label><input id="tmE" inputmode="email" placeholder="name@email.com"></div><button class="btn btn-p full" data-inv>Send invite</button>');
+$('#modal').addEventListener('click',e=>{if(e.target.closest('[data-inv]')){closeModal();toast('Invite sent (sample) — they\u2019d get a login link')}});
+function renderIntg(){$('#intgList').innerHTML=INTG.map((t,i)=>'<div class="intg"><span class="iic '+t.c+'">'+t.l+'</span><span style="flex:1;min-width:0"><b>'+t.n+'</b><small>'+t.d+'</small></span><label class="toggle"><input type="checkbox" data-int="'+i+'" '+(t.on?'checked':'')+'><i></i></label></div>').join('')}
+$('#intgList').addEventListener('change',e=>{const t=e.target.closest('[data-int]');if(!t)return;const g=INTG[+t.dataset.int];g.on=t.checked;toast(g.n+(g.on?' connected ✓ (sample)':' disconnected'))});
+$('#saveBiz').onclick=()=>{const n=$('#setName').value.trim()||biz.name;biz.name=n;
+  $('#brandName').textContent=n;document.title=n+' — Sample GoHighLevel Preview';
+  document.querySelector('.brand .logo').textContent=n[0].toUpperCase();
+  toast('Saved — notice your business name updated up top ✓')};
+
+/* ================= about ================= */
+const ABOUT=[
+ ['i-home','bg-blue','Dashboard','One screen that answers "how are we doing today?" — leads, bookings, money and what just happened.','v-dash'],
+ ['i-chat','bg-grn','Conversations','Texts, WhatsApp, Facebook and email all land in one inbox. Reply from anywhere, nothing gets missed.','v-chats'],
+ ['i-users','bg-vio','Contacts','Every person who ever called, clicked or walked in — with their full history attached.','v-contacts'],
+ ['i-board','bg-sky','Sales pipeline','See every deal as a card moving left to right. You always know who to follow up with.','v-pipe'],
+ ['i-cal','bg-amb','Calendar','People book themselves from your website. Reminders go out automatically, so they actually show up.','v-cal'],
+ ['i-bolt','bg-red','Automations','The follow-ups, reminders and review requests that run by themselves — written in plain English.','v-auto'],
+ ['i-mail','bg-vio','Email marketing','Send an offer to your whole list and see exactly who opened and clicked.','v-mkt'],
+ ['i-funnel','bg-blue','Funnels & pages','The simple pages that turn ad clicks into booked appointments — no web developer needed.','v-fun'],
+ ['i-chart','bg-grn','Reports','Plain answers: where leads come from, what they\u2019re worth and whether the ads pay for themselves.','v-rep']];
+$('#aboutGrid').innerHTML=ABOUT.map(a=>'<div class="card about-card"><span class="aic '+a[1]+'"><svg class="ic"><use href="#'+a[0]+'"/></svg></span><h3>'+a[2]+'</h3><p>'+a[3]+'</p><button class="btn sm" data-go="'+a[4]+'">Open it</button></div>').join('');
+
+/* ================= 3D background ================= */
+(function(){
+  const cv=$('#bg3d'),ctx=cv.getContext('2d');
+  const mobile=matchMedia('(max-width:760px)').matches;
+  const N=mobile?60:110,R=9;
+  const pts=[];for(let i=0;i<N;i++)pts.push({x:(Math.random()*2-1)*R,y:(Math.random()*2-1)*R*0.6,z:(Math.random()*2-1)*R,c:Math.random()<0.5?'59,107,255':'122,59,255'});
+  let W,H,DPR,t=0,rot=0,target=0;
+  function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0)}
+  size();addEventListener('resize',size);
+  $('#content').addEventListener('scroll',()=>{target=$('#content').scrollTop*0.0009},{passive:true});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(){
+    t+=0.0016;rot+=(target-rot)*0.05;
+    ctx.clearRect(0,0,W,H);
+    const ry=t+rot,rx=0.4,unit=Math.min(W,H)/13,cx0=W*0.55,cy0=H*0.42,persp=15;
+    const P=pts.map(p=>{
+      const x=p.x*Math.cos(ry)-p.z*Math.sin(ry),z=p.x*Math.sin(ry)+p.z*Math.cos(ry);
+      const y=p.y*Math.cos(rx)-z*Math.sin(rx),z2=p.y*Math.sin(rx)+z*Math.cos(rx);
+      const sc=persp/(persp+z2);
+      return{sx:cx0+x*sc*unit,sy:cy0+y*sc*unit,sc:sc,c:p.c,x3:x,y3:y,z3:z2}});
+    ctx.lineWidth=1;
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
+      const dx=P[i].x3-P[j].x3,dy=P[i].y3-P[j].y3,dz=P[i].z3-P[j].z3,d2=dx*dx+dy*dy+dz*dz;
+      if(d2<10){ctx.strokeStyle='rgba(106,92,255,'+(0.13*(1-d2/10)).toFixed(3)+')';
+        ctx.beginPath();ctx.moveTo(P[i].sx,P[i].sy);ctx.lineTo(P[j].sx,P[j].sy);ctx.stroke()}}
+    for(const p of P){ctx.beginPath();ctx.arc(p.sx,p.sy,1.7*p.sc,0,7);ctx.fillStyle='rgba('+p.c+','+(0.35*p.sc).toFixed(2)+')';ctx.fill()}
+    if(!reduce&&!document.hidden)requestAnimationFrame(frame);
+  }
+  frame();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)frame()});
+})();
+
+/* ================= start ================= */
+renderActivity();renderToday();renderChats();renderContacts();renderPipe();
+renderAutos();renderCamps();renderFuns();renderRevs();renderTeam();renderIntg();
+renderCal();renderDay();drawMini();
+let rsT;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if($('#v-dash').classList.contains('on'))drawMini();if($('#v-rep').classList.contains('on'))drawReports()},180)});
+setTimeout(()=>{openModal('<div style="text-align:center;padding-top:4px"><span class="aic bg-vio" style="margin:0 auto 12px;width:54px;height:54px;border-radius:16px;display:grid"><svg class="ic lg"><use href="#i-bolt"/></svg></span>'
+ +'<h3 style="padding:0">Welcome to your sample preview 👋</h3>'
+ +'<p class="msub" style="margin-top:8px;line-height:1.6">This isn\u2019t a live account — it\u2019s a working preview of how <b>your GoHighLevel</b> can look once it\u2019s set up: leads, chats, bookings, follow-ups and reviews, all in one place.<br><br><b>Everything is clickable.</b> Names and numbers are sample data.</p>'
+ +'<button class="btn btn-p full" data-mclose style="margin-top:6px">Start exploring</button>'
+ +'<button class="btn full" data-mgo="v-about" style="margin-top:8px">How does this help my business?</button></div>')},500);
+</script>
+</body>
+</html>
